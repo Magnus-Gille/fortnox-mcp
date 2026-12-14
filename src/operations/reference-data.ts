@@ -50,6 +50,61 @@ function createReferenceReader(transport: FortnoxTransport, definition: Referenc
   return { list, get };
 }
 
+interface ReferenceWriteDefinition {
+  endpoint: string;
+  /** Envelope Fortnox expects around the request body. */
+  requestKey: string;
+  /** Envelope Fortnox answers with. */
+  responseKey: string;
+}
+
+export interface ReferenceWriteResult {
+  item: Record<string, unknown>;
+  raw: Record<string, unknown>;
+}
+
+function createReferenceWriter(transport: FortnoxTransport, definition: ReferenceWriteDefinition) {
+  const path = (identifier: string) =>
+    `${definition.endpoint}/${pathSegment('identifier', identifier)}`;
+  const unwrap = (raw: Record<string, unknown> | undefined): ReferenceWriteResult => {
+    const response = raw ?? {};
+    return {
+      item: (response[definition.responseKey] ?? {}) as Record<string, unknown>,
+      raw: response,
+    };
+  };
+
+  async function create(fields: Record<string, unknown>) {
+    return unwrap(
+      await transport.request<Record<string, unknown>>(definition.endpoint, {
+        method: 'POST',
+        body: { [definition.requestKey]: fields },
+      }),
+    );
+  }
+
+  async function update(identifier: string, fields: Record<string, unknown>) {
+    return unwrap(
+      await transport.request<Record<string, unknown>>(path(identifier), {
+        method: 'PUT',
+        body: { [definition.requestKey]: fields },
+      }),
+    );
+  }
+
+  async function remove(identifier: string): Promise<void> {
+    await transport.request(path(identifier), { method: 'DELETE' });
+  }
+
+  return { create, update, remove };
+}
+
+const writer = (endpoint: string, key: string, requestKey = key): ReferenceWriteDefinition => ({
+  endpoint,
+  requestKey,
+  responseKey: key,
+});
+
 export function createReferenceDataOperations(transport: FortnoxTransport) {
   const currencies = createReferenceReader(transport, {
     endpoint: 'currencies',
@@ -106,7 +161,67 @@ export function createReferenceDataOperations(transport: FortnoxTransport) {
     singleKey: 'CustomerReference',
   });
 
+  const currencyWrites = createReferenceWriter(transport, writer('currencies', 'Currency'));
+  const unitWrites = createReferenceWriter(transport, writer('units', 'Unit'));
+  const modeOfPaymentWrites = createReferenceWriter(
+    transport,
+    writer('modesofpayments', 'ModeOfPayment'),
+  );
+  const termsOfPaymentWrites = createReferenceWriter(
+    transport,
+    writer('termsofpayments', 'TermsOfPayment'),
+  );
+  const wayOfDeliveryWrites = createReferenceWriter(
+    transport,
+    writer('wayofdeliveries', 'WayOfDelivery'),
+  );
+  const termsOfDeliveryWrites = createReferenceWriter(
+    transport,
+    writer('termsofdeliveries', 'TermsOfDelivery'),
+  );
+  const voucherSeriesWrites = createReferenceWriter(
+    transport,
+    writer('voucherseries', 'VoucherSeries'),
+  );
+  const predefinedAccountWrites = createReferenceWriter(
+    transport,
+    writer('predefinedaccounts', 'PreDefinedAccount'),
+  );
+  const predefinedVoucherSeriesWrites = createReferenceWriter(
+    transport,
+    writer('predefinedvoucherseries', 'PreDefinedVoucherSeries'),
+  );
+  // Customer references take one row in and answer with the whole reference set.
+  const customerReferenceWrites = createReferenceWriter(
+    transport,
+    writer('customerreferences', 'CustomerReference', 'CustomerReferenceRow'),
+  );
+
   return {
+    createCurrency: currencyWrites.create,
+    updateCurrency: currencyWrites.update,
+    deleteCurrency: currencyWrites.remove,
+    createUnit: unitWrites.create,
+    updateUnit: unitWrites.update,
+    deleteUnit: unitWrites.remove,
+    createModeOfPayment: modeOfPaymentWrites.create,
+    updateModeOfPayment: modeOfPaymentWrites.update,
+    deleteModeOfPayment: modeOfPaymentWrites.remove,
+    createTermOfPayment: termsOfPaymentWrites.create,
+    updateTermOfPayment: termsOfPaymentWrites.update,
+    deleteTermOfPayment: termsOfPaymentWrites.remove,
+    createWayOfDelivery: wayOfDeliveryWrites.create,
+    updateWayOfDelivery: wayOfDeliveryWrites.update,
+    deleteWayOfDelivery: wayOfDeliveryWrites.remove,
+    createTermOfDelivery: termsOfDeliveryWrites.create,
+    updateTermOfDelivery: termsOfDeliveryWrites.update,
+    createVoucherSeries: voucherSeriesWrites.create,
+    updateVoucherSeries: voucherSeriesWrites.update,
+    updatePredefinedAccount: predefinedAccountWrites.update,
+    updatePredefinedVoucherSeries: predefinedVoucherSeriesWrites.update,
+    createCustomerReference: customerReferenceWrites.create,
+    updateCustomerReference: customerReferenceWrites.update,
+    deleteCustomerReference: customerReferenceWrites.remove,
     listCurrencies: currencies.list,
     getCurrency: currencies.get,
     listUnits: units.list,

@@ -78,13 +78,12 @@
     },
     {
       "id": "fortnox-articlefileconnections",
-      "classification": "excluded",
+      "classification": "complete",
       "publicOperationCount": 4,
-      "implementedCount": 0,
+      "implementedCount": 4,
       "missingCount": 0,
-      "excludedCount": 4,
-      "stateHash": "5fea8d3e7b93fa5bb9064216e6054d39cd46fa51ba83e971c6f2be1fd7a715d5",
-      "rationale": "This product family is explicitly outside the initial open-source core API boundary."
+      "excludedCount": 0,
+      "stateHash": "9dfde93cd1275168960fb51fd48ea74e2fc90355697798d1d17c7989486569e1"
     },
     {
       "id": "fortnox-articles",
@@ -127,13 +126,12 @@
     },
     {
       "id": "fortnox-assetfileconnection",
-      "classification": "excluded",
+      "classification": "complete",
       "publicOperationCount": 3,
-      "implementedCount": 0,
+      "implementedCount": 3,
       "missingCount": 0,
-      "excludedCount": 3,
-      "stateHash": "aebbd24aefd4d1824dc7e432313a921bfd0e83b43a40f6bd42c67814a738b9de",
-      "rationale": "This product family is explicitly outside the initial open-source core API boundary."
+      "excludedCount": 0,
+      "stateHash": "8830bebb6396b99aac0e55ae3f5c2f71189cac20f706d9c2b65d4a72584bcf83"
     },
     {
       "id": "fortnox-assets",
@@ -175,13 +173,12 @@
     },
     {
       "id": "fortnox-companysettings",
-      "classification": "excluded",
+      "classification": "complete",
       "publicOperationCount": 1,
-      "implementedCount": 0,
+      "implementedCount": 1,
       "missingCount": 0,
-      "excludedCount": 1,
-      "stateHash": "781e3f15790dce465ce1907524600ed2330a6266f5ece5be3bb86a50f4507472",
-      "rationale": "This product family is explicitly outside the initial open-source core API boundary."
+      "excludedCount": 0,
+      "stateHash": "c2a351d338552e3d754ccac718851b01a82079807b13d1f4563f01336ad14a38"
     },
     {
       "id": "fortnox-contractaccruals",
@@ -203,13 +200,12 @@
     },
     {
       "id": "fortnox-contracttemplates",
-      "classification": "excluded",
+      "classification": "complete",
       "publicOperationCount": 4,
-      "implementedCount": 0,
+      "implementedCount": 4,
       "missingCount": 0,
-      "excludedCount": 4,
-      "stateHash": "15a37bc496f9a196f1ae1797fcf935d16399e4a60a372ae2d31086e5e2373013",
-      "rationale": "This product family is explicitly outside the initial open-source core API boundary."
+      "excludedCount": 0,
+      "stateHash": "ed6de842cb989c1473a064e05a2416bf2d4087a4f445466aaee89481be842a00"
     },
     {
       "id": "fortnox-costcenters",
@@ -224,21 +220,19 @@
       "id": "fortnox-currencies",
       "classification": "complete",
       "publicOperationCount": 5,
-      "implementedCount": 2,
+      "implementedCount": 5,
       "missingCount": 0,
-      "excludedCount": 3,
-      "stateHash": "9297816e92f4b8a905cbc208b852cd652b1e3d09e514ae631c9ab713788823cf",
-      "rationale": "Reference and setup data is read-first; shared configuration mutations are explicitly outside the v1 core boundary."
+      "excludedCount": 0,
+      "stateHash": "1e55123f6fae8a8fe3c0fcc2606c6d897e9e86e65c47ce95204b93c47d6a7631"
     },
     {
       "id": "fortnox-customerreferences",
       "classification": "complete",
       "publicOperationCount": 5,
-      "implementedCount": 2,
+      "implementedCount": 5,
       "missingCount": 0,
-      "excludedCount": 3,
-      "stateHash": "8e758ab26f0a5b964597cf3ef064f8bd0eac57f5469172a287cb6c4d4a47d360",
-      "rationale": "Reference and setup data is read-first; shared configuration mutations are explicitly outside the v1 core boundary."
+      "excludedCount": 0,
+      "stateHash": "097187bc5285d91b5991626a8d7a3527c78698ff8df9e4b5cf9eb6c7da071132"
     },
     {
       "id": "fortnox-customers",
@@ -260,23 +254,21 @@
     },
     {
       "id": "fortnox-euvatlimitregulation",
-      "classification": "excluded",
+      "classification": "complete",
       "publicOperationCount": 1,
-      "implementedCount": 0,
+      "implementedCount": 1,
       "missingCount": 0,
-      "excludedCount": 1,
-      "stateHash": "54bdfdf2872735697382a2e7e52a269f13123a803757b1bb8849d8943b9d54bf",
-      "rationale": "This product family is explicitly outside the initial open-source core API boundary."
+      "excludedCount": 0,
+      "stateHash": "608cdbdc10787df221a562b1847e26d0b9d69dad15643a73baf1ec93ff6f24b3"
     },
     {
       "id": "fortnox-expenses",
-      "classification": "excluded",
+      "classification": "complete",
       "publicOperationCount": 3,
-      "implementedCount": 0,
+      "implementedCount": 3,
       "missingCount": 0,
-      "excludedCount": 3,
-      "stateHash": "b6060514e8281f948f711d2121f8ffe23460e9c5c193e68ab3ddfd02b685cca5",
-      "rationale": "This product family is explicitly outside the initial open-source core API boundary."
+      "excludedCount": 0,
+      "stateHash": "37e5e0ee201eef36080b9cd5c6fa51fad2af39ad6c0124c2c7a7ea4dbd431ff9"
     },
     {
       "id": "fortnox-financeinvoices",
@@ -345,13 +337,12 @@
     },
     {
       "id": "fortnox-labels",
-      "classification": "excluded",
+      "classification": "complete",
       "publicOperationCount": 4,
-      "implementedCount": 0,
+      "implementedCount": 4,
       "missingCount": 0,
-      "excludedCount": 4,
-      "stateHash": "1190d0da452f5eb8a4cd2ae45b7ed509df9a62a93fcd2ca040061245d3ed0909",
-      "rationale": "This product family is explicitly outside the initial open-source core API boundary."
+      "excludedCount": 0,
+      "stateHash": "23989a309f69df2b8e5cd949ebfa5b4dc38ffde042199beae1d7b96e7ca4cb3e"
     },
     {
       "id": "fortnox-lockedperiod",
@@ -364,23 +355,21 @@
     },
     {
       "id": "fortnox-me",
-      "classification": "excluded",
+      "classification": "complete",
       "publicOperationCount": 1,
-      "implementedCount": 0,
+      "implementedCount": 1,
       "missingCount": 0,
-      "excludedCount": 1,
-      "stateHash": "b7482b5efab17f77e6214db39f3c98177c16ecc32aeef5155a61b13a69368809",
-      "rationale": "This product family is explicitly outside the initial open-source core API boundary."
+      "excludedCount": 0,
+      "stateHash": "0882b979dbaa7ea90d444fcc3c0bd1f1ee200716098aa7f57595a92ede96fa0b"
     },
     {
       "id": "fortnox-modesofpayments",
       "classification": "complete",
       "publicOperationCount": 5,
-      "implementedCount": 2,
+      "implementedCount": 5,
       "missingCount": 0,
-      "excludedCount": 3,
-      "stateHash": "789f8c2d92b738cd12ddce16bf67493ff9ca7434fe2e2c1861478f8f8555b518",
-      "rationale": "Reference and setup data is read-first; shared configuration mutations are explicitly outside the v1 core boundary."
+      "excludedCount": 0,
+      "stateHash": "c25c03a191cfc4da83fbaf6deade12600f32d81e2ec7cbd4f0818b5c76a727c1"
     },
     {
       "id": "fortnox-offers",
@@ -424,21 +413,19 @@
       "id": "fortnox-predefinedaccounts",
       "classification": "complete",
       "publicOperationCount": 3,
-      "implementedCount": 2,
+      "implementedCount": 3,
       "missingCount": 0,
-      "excludedCount": 1,
-      "stateHash": "1eb4fbd3e279a820985d8eb4439ce69c8d0faea526ad73ede85032d74482cff7",
-      "rationale": "Reference and setup data is read-first; shared configuration mutations are explicitly outside the v1 core boundary."
+      "excludedCount": 0,
+      "stateHash": "25e7ee8b59d13b19dd362eca1fff8366abaae2899e48d1c1ef0fa8cf0e9f669f"
     },
     {
       "id": "fortnox-predefinedvoucherseries",
       "classification": "complete",
       "publicOperationCount": 3,
-      "implementedCount": 2,
+      "implementedCount": 3,
       "missingCount": 0,
-      "excludedCount": 1,
-      "stateHash": "1732dc15be27f9167b566c0d9bd2d7a178cb222a4dd2be7c1bffe3d416e77c70",
-      "rationale": "Reference and setup data is read-first; shared configuration mutations are explicitly outside the v1 core boundary."
+      "excludedCount": 0,
+      "stateHash": "f4ad3171bb9a5ce0b7214c1779a7a2d615c03f59fa17c5267585ff3f091c1c48"
     },
     {
       "id": "fortnox-pricelists",
@@ -460,13 +447,12 @@
     },
     {
       "id": "fortnox-printtemplates",
-      "classification": "excluded",
+      "classification": "complete",
       "publicOperationCount": 1,
-      "implementedCount": 0,
+      "implementedCount": 1,
       "missingCount": 0,
-      "excludedCount": 1,
-      "stateHash": "4d0564d2e6d95503e4ffb5b86892568d690a7f44eda0626560f9dad5064bca01",
-      "rationale": "This product family is explicitly outside the initial open-source core API boundary."
+      "excludedCount": 0,
+      "stateHash": "0f774b8b5d74f21f122e26cc7c0862263d08ac2fe8ea409ec5478f2151bfefad"
     },
     {
       "id": "fortnox-projects",
@@ -573,51 +559,46 @@
       "id": "fortnox-termsofdeliveries",
       "classification": "complete",
       "publicOperationCount": 4,
-      "implementedCount": 2,
+      "implementedCount": 4,
       "missingCount": 0,
-      "excludedCount": 2,
-      "stateHash": "96ab81fedd3d1db4c732d1738ef2c854e7f201d9f796c4a74eb46dcc4cf768a3",
-      "rationale": "Reference and setup data is read-first; shared configuration mutations are explicitly outside the v1 core boundary."
+      "excludedCount": 0,
+      "stateHash": "4e737e217614482b2e8ae5102301f47651e7e16478f96314b40c1552b9e7a279"
     },
     {
       "id": "fortnox-termsofpayments",
       "classification": "complete",
       "publicOperationCount": 5,
-      "implementedCount": 2,
+      "implementedCount": 5,
       "missingCount": 0,
-      "excludedCount": 3,
-      "stateHash": "916141631529183a970218db6981c2285f403c34f5d6b61feb58e82c15bfc1ed",
-      "rationale": "Reference and setup data is read-first; shared configuration mutations are explicitly outside the v1 core boundary."
+      "excludedCount": 0,
+      "stateHash": "2df7b8ca541d1d2367166e768525ab15769d952eff4eee7377b439e5026a534c"
     },
     {
       "id": "fortnox-trustedemailsenders",
-      "classification": "excluded",
+      "classification": "complete",
       "publicOperationCount": 3,
-      "implementedCount": 0,
+      "implementedCount": 3,
       "missingCount": 0,
-      "excludedCount": 3,
-      "stateHash": "c37ca839137a68f85b3c00ff1b69edee9cbd2f9929db7dd229e4d9df06c49830",
-      "rationale": "This product family is explicitly outside the initial open-source core API boundary."
+      "excludedCount": 0,
+      "stateHash": "c7fc438777e14bf7ec4961b4a2f38c1cdcc81f4c1323c2388eb7abacddb96e8d"
     },
     {
       "id": "fortnox-units",
       "classification": "complete",
       "publicOperationCount": 5,
-      "implementedCount": 2,
+      "implementedCount": 5,
       "missingCount": 0,
-      "excludedCount": 3,
-      "stateHash": "f2c89b1f065ae51a73ae8135279cecc2c2b2e8d5b8a3415b1efb3758aa2278c0",
-      "rationale": "Reference and setup data is read-first; shared configuration mutations are explicitly outside the v1 core boundary."
+      "excludedCount": 0,
+      "stateHash": "30aba6a0db85ee3bf3befb5c7f1c67942759e4ea35e7736a9baa47d7a1674531"
     },
     {
       "id": "fortnox-vacationdebtbasis",
-      "classification": "excluded",
+      "classification": "complete",
       "publicOperationCount": 1,
-      "implementedCount": 0,
+      "implementedCount": 1,
       "missingCount": 0,
-      "excludedCount": 1,
-      "stateHash": "bc880f917b61ba9006c03443c9459f13b8a973e76741ffac426b6e251fb98f7f",
-      "rationale": "This product family is explicitly outside the initial open-source core API boundary."
+      "excludedCount": 0,
+      "stateHash": "b5418507ae7285905882cb6c7c6f9364e7a2e6caca879df911401bbed0637b8a"
     },
     {
       "id": "fortnox-voucherfileconnections",
@@ -641,21 +622,19 @@
       "id": "fortnox-voucherseries",
       "classification": "complete",
       "publicOperationCount": 4,
-      "implementedCount": 2,
+      "implementedCount": 4,
       "missingCount": 0,
-      "excludedCount": 2,
-      "stateHash": "e3080c1d71f37ee3fb9ae6a323da74b3c35600a611f7a3aed597204e736718d8",
-      "rationale": "Reference and setup data is read-first; shared configuration mutations are explicitly outside the v1 core boundary."
+      "excludedCount": 0,
+      "stateHash": "b88fe9022f0aca71b4b2c8a55d4446973e3f40de614986ae5f4b99b5550dc575"
     },
     {
       "id": "fortnox-wayofdeliveries",
       "classification": "complete",
       "publicOperationCount": 5,
-      "implementedCount": 2,
+      "implementedCount": 5,
       "missingCount": 0,
-      "excludedCount": 3,
-      "stateHash": "da2886f007fc4ec973e1fa378e638327a7ddc7981ff62b45f763b05899c74924",
-      "rationale": "Reference and setup data is read-first; shared configuration mutations are explicitly outside the v1 core boundary."
+      "excludedCount": 0,
+      "stateHash": "e56e2eccefa5f48a4fa369d3233a1c510089a2d9a5dc1865966361129521875b"
     },
     {
       "id": "integration-developer-integration-ratings",

@@ -37,6 +37,8 @@ import { registerAttendanceTransactionTools } from './tools/attendancetransactio
 import { registerAbsenceTransactionTools } from './tools/absencetransactions.js';
 import { registerScheduleTimeTools } from './tools/scheduletimes.js';
 import { registerReferenceDataTools } from './tools/reference-data.js';
+import { registerSetupTools } from './tools/setup.js';
+import { registerFileConnectionTools } from './tools/file-connections.js';
 import { registerAccrualTools } from './tools/accruals.js';
 import { registerFileTools } from './tools/files.js';
 import { createStrictMcpServer } from './strict-mcp-server.js';
@@ -117,6 +119,8 @@ export function createServer(options: CreateServerOptions = {}): McpServer {
   registerReferenceDataTools(server, operations);
   registerAccrualTools(server, operations);
   registerFileTools(server, operations);
+  registerSetupTools(server, operations);
+  registerFileConnectionTools(server, operations);
   registerCapabilityResource(server, { readOnly });
   if (options.observer) registerShadowStatusTool(server, options.observer);
 

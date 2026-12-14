@@ -97,6 +97,25 @@
       "stateHash": "0c4963ba74bad9d23fc9dad36876facc2acc96db88caf244d70671994f1e6e05"
     },
     {
+      "id": "article-file-connection-create",
+      "declaredPropertyCount": 5,
+      "specificationPropertyCount": 2,
+      "missingPropertyCount": 2,
+      "checkedNodeCount": 1,
+      "issuesByDimension": {
+        "field": 2,
+        "nesting": 0,
+        "requiredness": 0,
+        "type": 0,
+        "enum": 0,
+        "nullability": 0,
+        "constraint": 0,
+        "strictness": 0
+      },
+      "resultClass": "tracked-gap",
+      "stateHash": "bbf6765db5a94cc9456992a271f7e55e7f351e759eafc55725e6a0645ebf9737"
+    },
+    {
       "id": "article-update",
       "declaredPropertyCount": 13,
       "specificationPropertyCount": 46,
@@ -114,6 +133,25 @@
       },
       "resultClass": "tracked-gap",
       "stateHash": "ed43e994f3ae25900f75d2cd9e331aca950d007ce357ffbd1bd6339c96edbc0c"
+    },
+    {
+      "id": "asset-file-connection-create",
+      "declaredPropertyCount": 6,
+      "specificationPropertyCount": 3,
+      "missingPropertyCount": 3,
+      "checkedNodeCount": 1,
+      "issuesByDimension": {
+        "field": 3,
+        "nesting": 0,
+        "requiredness": 0,
+        "type": 0,
+        "enum": 0,
+        "nullability": 0,
+        "constraint": 0,
+        "strictness": 0
+      },
+      "resultClass": "tracked-gap",
+      "stateHash": "c6197bfe5545289003b56f7d16bbc3cc95c94d620251677edd4cc3e1b1d0c21c"
     },
     {
       "id": "attendance-create",
@@ -211,6 +249,63 @@
       "stateHash": "046b63f1ed64b973d831226d740fa188cded5e960abbf534cf3a562539616936"
     },
     {
+      "id": "contract-template-create",
+      "declaredPropertyCount": 16,
+      "specificationPropertyCount": 14,
+      "missingPropertyCount": 1,
+      "checkedNodeCount": 25,
+      "issuesByDimension": {
+        "field": 1,
+        "nesting": 0,
+        "requiredness": 0,
+        "type": 0,
+        "enum": 0,
+        "nullability": 1,
+        "constraint": 10,
+        "strictness": 0
+      },
+      "resultClass": "tracked-gap",
+      "stateHash": "45faa0936a46117403d583e7bb8305dc0c00b2b4ece3764b47274973fb262137"
+    },
+    {
+      "id": "contract-template-row",
+      "declaredPropertyCount": 10,
+      "specificationPropertyCount": 10,
+      "missingPropertyCount": 0,
+      "checkedNodeCount": 11,
+      "issuesByDimension": {
+        "field": 0,
+        "nesting": 0,
+        "requiredness": 0,
+        "type": 0,
+        "enum": 0,
+        "nullability": 1,
+        "constraint": 5,
+        "strictness": 0
+      },
+      "resultClass": "tracked-gap",
+      "stateHash": "767879011fe4463ff8d4b78c87788d907494a37ec7730af2739b1656999cc616"
+    },
+    {
+      "id": "contract-template-update",
+      "declaredPropertyCount": 17,
+      "specificationPropertyCount": 14,
+      "missingPropertyCount": 1,
+      "checkedNodeCount": 25,
+      "issuesByDimension": {
+        "field": 1,
+        "nesting": 0,
+        "requiredness": 1,
+        "type": 0,
+        "enum": 0,
+        "nullability": 1,
+        "constraint": 10,
+        "strictness": 0
+      },
+      "resultClass": "tracked-gap",
+      "stateHash": "d023072e34b430c8c5cd7a8760145f544a21ca6e09eee77e48ea674f495bae97"
+    },
+    {
       "id": "contract-update",
       "declaredPropertyCount": 14,
       "specificationPropertyCount": 49,
@@ -268,6 +363,44 @@
       "stateHash": "0201c656857ba51dc24a1cb7c8f2b0f175cd9064e3ac41a90da27ff6982bcf69"
     },
     {
+      "id": "currency-create",
+      "declaredPropertyCount": 10,
+      "specificationPropertyCount": 7,
+      "missingPropertyCount": 0,
+      "checkedNodeCount": 8,
+      "issuesByDimension": {
+        "field": 0,
+        "nesting": 0,
+        "requiredness": 0,
+        "type": 0,
+        "enum": 0,
+        "nullability": 0,
+        "constraint": 4,
+        "strictness": 0
+      },
+      "resultClass": "tracked-gap",
+      "stateHash": "56f2a9c7740e40c955f88c31d8477d1cf48d83b7071cfdc86f3088cf25ee8b3a"
+    },
+    {
+      "id": "currency-update",
+      "declaredPropertyCount": 10,
+      "specificationPropertyCount": 7,
+      "missingPropertyCount": 1,
+      "checkedNodeCount": 7,
+      "issuesByDimension": {
+        "field": 1,
+        "nesting": 0,
+        "requiredness": 1,
+        "type": 0,
+        "enum": 0,
+        "nullability": 0,
+        "constraint": 4,
+        "strictness": 0
+      },
+      "resultClass": "tracked-gap",
+      "stateHash": "9b1bfb743ad8558e90ad23463c488586079d83922e213413220d63b7e98e91c2"
+    },
+    {
       "id": "customer",
       "declaredPropertyCount": 63,
       "specificationPropertyCount": 63,
@@ -285,6 +418,44 @@
       },
       "resultClass": "tracked-gap",
       "stateHash": "caee6e1297ba1645bb8d885e10de6a3ece638473da476bfa9a31ee6916ca4cac"
+    },
+    {
+      "id": "customer-reference-create",
+      "declaredPropertyCount": 5,
+      "specificationPropertyCount": 3,
+      "missingPropertyCount": 1,
+      "checkedNodeCount": 3,
+      "issuesByDimension": {
+        "field": 1,
+        "nesting": 0,
+        "requiredness": 2,
+        "type": 0,
+        "enum": 0,
+        "nullability": 0,
+        "constraint": 0,
+        "strictness": 0
+      },
+      "resultClass": "tracked-gap",
+      "stateHash": "9cafcdc995edc01d60dd5ba3e7b781d917cd9856f27c860dfcb5e34ac14482be"
+    },
+    {
+      "id": "customer-reference-update",
+      "declaredPropertyCount": 6,
+      "specificationPropertyCount": 3,
+      "missingPropertyCount": 1,
+      "checkedNodeCount": 3,
+      "issuesByDimension": {
+        "field": 1,
+        "nesting": 0,
+        "requiredness": 0,
+        "type": 0,
+        "enum": 0,
+        "nullability": 0,
+        "constraint": 0,
+        "strictness": 0
+      },
+      "resultClass": "tracked-gap",
+      "stateHash": "0817a1426e7440ef5e80577baaad142f652e5d3c92ceb228347cb7c972350d3b"
     },
     {
       "id": "customer-update",
@@ -399,6 +570,25 @@
       },
       "resultClass": "tracked-gap",
       "stateHash": "d6cbc35a669005f4d66c2f0be7c0634ea447872455231bb9ab860880df602509"
+    },
+    {
+      "id": "expense-create",
+      "declaredPropertyCount": 6,
+      "specificationPropertyCount": 3,
+      "missingPropertyCount": 0,
+      "checkedNodeCount": 4,
+      "issuesByDimension": {
+        "field": 0,
+        "nesting": 0,
+        "requiredness": 0,
+        "type": 0,
+        "enum": 0,
+        "nullability": 0,
+        "constraint": 3,
+        "strictness": 0
+      },
+      "resultClass": "tracked-gap",
+      "stateHash": "841222ccffd8a193b0a4db7b6206635219f8f960c8b1992c582e1261efed9069"
     },
     {
       "id": "financial-year-create",
@@ -553,6 +743,82 @@
       "stateHash": "3a07ce568370403633d29829a8fe46b7776f04175eb732ab187f266ab616d45c"
     },
     {
+      "id": "label-create",
+      "declaredPropertyCount": 4,
+      "specificationPropertyCount": 2,
+      "missingPropertyCount": 1,
+      "checkedNodeCount": 2,
+      "issuesByDimension": {
+        "field": 1,
+        "nesting": 0,
+        "requiredness": 0,
+        "type": 0,
+        "enum": 0,
+        "nullability": 0,
+        "constraint": 1,
+        "strictness": 0
+      },
+      "resultClass": "tracked-gap",
+      "stateHash": "85d517f5e5271442085c84c143a2699fc8a185ecd0316817aa2f784f2c8e49bb"
+    },
+    {
+      "id": "label-update",
+      "declaredPropertyCount": 5,
+      "specificationPropertyCount": 2,
+      "missingPropertyCount": 1,
+      "checkedNodeCount": 2,
+      "issuesByDimension": {
+        "field": 1,
+        "nesting": 0,
+        "requiredness": 0,
+        "type": 0,
+        "enum": 0,
+        "nullability": 0,
+        "constraint": 1,
+        "strictness": 0
+      },
+      "resultClass": "tracked-gap",
+      "stateHash": "b876f6c4ccb85321a0513310068c07665c1788adf3155448965e2dfe8e13b6f2"
+    },
+    {
+      "id": "mode-of-payment-create",
+      "declaredPropertyCount": 6,
+      "specificationPropertyCount": 3,
+      "missingPropertyCount": 0,
+      "checkedNodeCount": 4,
+      "issuesByDimension": {
+        "field": 0,
+        "nesting": 0,
+        "requiredness": 1,
+        "type": 0,
+        "enum": 0,
+        "nullability": 0,
+        "constraint": 1,
+        "strictness": 0
+      },
+      "resultClass": "tracked-gap",
+      "stateHash": "8a5e1498433da798bd98358439ffc66ad8a79fe58d607950b36bd3493e15abe1"
+    },
+    {
+      "id": "mode-of-payment-update",
+      "declaredPropertyCount": 6,
+      "specificationPropertyCount": 3,
+      "missingPropertyCount": 1,
+      "checkedNodeCount": 3,
+      "issuesByDimension": {
+        "field": 1,
+        "nesting": 0,
+        "requiredness": 1,
+        "type": 0,
+        "enum": 0,
+        "nullability": 0,
+        "constraint": 1,
+        "strictness": 0
+      },
+      "resultClass": "tracked-gap",
+      "stateHash": "0011eab32e269e1bc806c850a901577f51d05314a67750fd91a0a258493ea119"
+    },
+    {
       "id": "noxfinans-invoice-report-payment",
       "declaredPropertyCount": 10,
       "specificationPropertyCount": 6,
@@ -684,6 +950,44 @@
       },
       "resultClass": "tracked-gap",
       "stateHash": "abf2fd89a5d7739b464728d2143d5852eb791ae5f568d59266103ddf93ce3caa"
+    },
+    {
+      "id": "predefined-account-update",
+      "declaredPropertyCount": 5,
+      "specificationPropertyCount": 2,
+      "missingPropertyCount": 1,
+      "checkedNodeCount": 2,
+      "issuesByDimension": {
+        "field": 1,
+        "nesting": 0,
+        "requiredness": 0,
+        "type": 0,
+        "enum": 0,
+        "nullability": 0,
+        "constraint": 1,
+        "strictness": 0
+      },
+      "resultClass": "tracked-gap",
+      "stateHash": "84ddeae6136955a387d1330b666a0b0f3f9e83d0c6d64187e5a66649f8d2d52b"
+    },
+    {
+      "id": "predefined-voucher-series-update",
+      "declaredPropertyCount": 5,
+      "specificationPropertyCount": 2,
+      "missingPropertyCount": 1,
+      "checkedNodeCount": 2,
+      "issuesByDimension": {
+        "field": 1,
+        "nesting": 0,
+        "requiredness": 0,
+        "type": 0,
+        "enum": 0,
+        "nullability": 0,
+        "constraint": 0,
+        "strictness": 0
+      },
+      "resultClass": "tracked-gap",
+      "stateHash": "022b3cb4013d9f69aaeff4184831c6f154604a164cf43d1b853574f2eca538a0"
     },
     {
       "id": "price-create",
@@ -1161,6 +1465,139 @@
       "stateHash": "341338fbd3f94f01a675538b6d0da1d059dd6f47fc999b630779ecd8707131af"
     },
     {
+      "id": "term-of-delivery-create",
+      "declaredPropertyCount": 6,
+      "specificationPropertyCount": 3,
+      "missingPropertyCount": 0,
+      "checkedNodeCount": 4,
+      "issuesByDimension": {
+        "field": 0,
+        "nesting": 0,
+        "requiredness": 0,
+        "type": 0,
+        "enum": 0,
+        "nullability": 0,
+        "constraint": 1,
+        "strictness": 0
+      },
+      "resultClass": "tracked-gap",
+      "stateHash": "4c09f8ab31b82299032da0b1aea8d21f49f418e4929ac2a638aa1cfaed7b978e"
+    },
+    {
+      "id": "term-of-delivery-update",
+      "declaredPropertyCount": 6,
+      "specificationPropertyCount": 3,
+      "missingPropertyCount": 1,
+      "checkedNodeCount": 3,
+      "issuesByDimension": {
+        "field": 1,
+        "nesting": 0,
+        "requiredness": 1,
+        "type": 0,
+        "enum": 0,
+        "nullability": 0,
+        "constraint": 0,
+        "strictness": 0
+      },
+      "resultClass": "tracked-gap",
+      "stateHash": "19427bb61f90c355e682e00872c4f240043ca28164a8b35851cc073032183747"
+    },
+    {
+      "id": "term-of-payment-create",
+      "declaredPropertyCount": 5,
+      "specificationPropertyCount": 2,
+      "missingPropertyCount": 0,
+      "checkedNodeCount": 3,
+      "issuesByDimension": {
+        "field": 0,
+        "nesting": 0,
+        "requiredness": 0,
+        "type": 0,
+        "enum": 0,
+        "nullability": 0,
+        "constraint": 1,
+        "strictness": 0
+      },
+      "resultClass": "tracked-gap",
+      "stateHash": "08bd28117ccaf54633a2cba6993fd4492c52ff5c583d78b6542dadfb6acd95cd"
+    },
+    {
+      "id": "term-of-payment-update",
+      "declaredPropertyCount": 5,
+      "specificationPropertyCount": 2,
+      "missingPropertyCount": 1,
+      "checkedNodeCount": 2,
+      "issuesByDimension": {
+        "field": 1,
+        "nesting": 0,
+        "requiredness": 1,
+        "type": 0,
+        "enum": 0,
+        "nullability": 0,
+        "constraint": 0,
+        "strictness": 0
+      },
+      "resultClass": "tracked-gap",
+      "stateHash": "2c844f41ec08814db487bc25574dbabe4e99a3d61ed0c5d874ee6a8faf2bcebe"
+    },
+    {
+      "id": "trusted-email-sender-create",
+      "declaredPropertyCount": 4,
+      "specificationPropertyCount": 2,
+      "missingPropertyCount": 1,
+      "checkedNodeCount": 2,
+      "issuesByDimension": {
+        "field": 1,
+        "nesting": 0,
+        "requiredness": 0,
+        "type": 0,
+        "enum": 0,
+        "nullability": 0,
+        "constraint": 0,
+        "strictness": 0
+      },
+      "resultClass": "tracked-gap",
+      "stateHash": "2a446a6ddd5d85d0ca5454abd22c662919723e786525798ea1ba04ad19f4d97b"
+    },
+    {
+      "id": "unit-create",
+      "declaredPropertyCount": 6,
+      "specificationPropertyCount": 3,
+      "missingPropertyCount": 0,
+      "checkedNodeCount": 4,
+      "issuesByDimension": {
+        "field": 0,
+        "nesting": 0,
+        "requiredness": 0,
+        "type": 0,
+        "enum": 0,
+        "nullability": 0,
+        "constraint": 2,
+        "strictness": 0
+      },
+      "resultClass": "tracked-gap",
+      "stateHash": "2b38dfe2c6e5b9f6ada8b35403bab67a2cd34f8860230502ec7a7778776495ea"
+    },
+    {
+      "id": "unit-update",
+      "declaredPropertyCount": 6,
+      "specificationPropertyCount": 3,
+      "missingPropertyCount": 1,
+      "checkedNodeCount": 3,
+      "issuesByDimension": {
+        "field": 1,
+        "nesting": 0,
+        "requiredness": 1,
+        "type": 0,
+        "enum": 0,
+        "nullability": 0,
+        "constraint": 1,
+        "strictness": 0
+      },
+      "resultClass": "tracked-gap",
+      "stateHash": "8bae4c7def1baa4e6803c8b325935a8d325398f11dddaedf3c27f1541178b97b"
+    },
+    {
       "id": "voucher-create",
       "declaredPropertyCount": 7,
       "specificationPropertyCount": 12,
@@ -1197,6 +1634,82 @@
       },
       "resultClass": "tracked-gap",
       "stateHash": "0af843ab16ea80e0247b3f4ebbee4c3ac37dfb84103a02c76154d450cf0925b4"
+    },
+    {
+      "id": "voucher-series-create",
+      "declaredPropertyCount": 8,
+      "specificationPropertyCount": 5,
+      "missingPropertyCount": 0,
+      "checkedNodeCount": 6,
+      "issuesByDimension": {
+        "field": 0,
+        "nesting": 0,
+        "requiredness": 0,
+        "type": 0,
+        "enum": 0,
+        "nullability": 0,
+        "constraint": 7,
+        "strictness": 0
+      },
+      "resultClass": "tracked-gap",
+      "stateHash": "90b979912ee7ce2b6fcaad8807dc2051894ac03a2edd2f7bc2fa293b2b1ed4c3"
+    },
+    {
+      "id": "voucher-series-update",
+      "declaredPropertyCount": 8,
+      "specificationPropertyCount": 5,
+      "missingPropertyCount": 1,
+      "checkedNodeCount": 5,
+      "issuesByDimension": {
+        "field": 1,
+        "nesting": 0,
+        "requiredness": 0,
+        "type": 0,
+        "enum": 0,
+        "nullability": 0,
+        "constraint": 6,
+        "strictness": 0
+      },
+      "resultClass": "tracked-gap",
+      "stateHash": "aaab25e4db26cc971f769cb350cf2b1f31dba18a99e873aa8096c33b3c1180a9"
+    },
+    {
+      "id": "way-of-delivery-create",
+      "declaredPropertyCount": 6,
+      "specificationPropertyCount": 3,
+      "missingPropertyCount": 0,
+      "checkedNodeCount": 4,
+      "issuesByDimension": {
+        "field": 0,
+        "nesting": 0,
+        "requiredness": 0,
+        "type": 0,
+        "enum": 0,
+        "nullability": 0,
+        "constraint": 1,
+        "strictness": 0
+      },
+      "resultClass": "tracked-gap",
+      "stateHash": "4b64f522c0c062c955420ceba80fdd00fdd3bf76c713fee5bb1bbdd11da31734"
+    },
+    {
+      "id": "way-of-delivery-update",
+      "declaredPropertyCount": 6,
+      "specificationPropertyCount": 3,
+      "missingPropertyCount": 1,
+      "checkedNodeCount": 3,
+      "issuesByDimension": {
+        "field": 1,
+        "nesting": 0,
+        "requiredness": 0,
+        "type": 0,
+        "enum": 0,
+        "nullability": 0,
+        "constraint": 0,
+        "strictness": 0
+      },
+      "resultClass": "tracked-gap",
+      "stateHash": "9e5e2fa38904e1a8d5099d2f2ee45aada4b819a9d3bfce9d396b8f20fb291f3b"
     }
   ]
 }

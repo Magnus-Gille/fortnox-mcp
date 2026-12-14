@@ -799,3 +799,89 @@ export const scheduleTimeDetailColumns: Column[] = [
   { key: 'IWH4', header: 'IWH4', width: 8 },
   { key: 'IWH5', header: 'IWH5', width: 8 },
 ];
+
+// --- NOX-236: setup families and file connections ---
+export const labelColumns: Column[] = [
+  { key: 'Id', header: 'Id', width: 8 },
+  { key: 'Description', header: 'Description', width: 30 },
+];
+
+export const contractTemplateColumns: Column[] = [
+  { key: 'TemplateNumber', header: 'Nr', width: 6 },
+  { key: 'TemplateName', header: 'Name', width: 30 },
+  { key: 'InvoiceInterval', header: 'Interval', width: 9 },
+  { key: 'ContractLength', header: 'Length', width: 7 },
+  { key: 'TermsOfPayment', header: 'Terms', width: 8 },
+  { key: 'Remarks', header: 'Remarks', width: 30 },
+];
+
+export const expenseColumns: Column[] = [
+  { key: 'Code', header: 'Code', width: 10 },
+  { key: 'Text', header: 'Text', width: 30 },
+  { key: 'Account', header: 'Account', width: 8 },
+];
+
+export const emailSenderColumns: Column[] = [
+  { key: 'Id', header: 'Id', width: 8 },
+  { key: 'Email', header: 'Email', width: 40 },
+  { key: 'Status', header: 'Status', width: 9 },
+];
+
+export const printTemplateColumns: Column[] = [
+  { key: 'Template', header: 'Template', width: 16 },
+  { key: 'Name', header: 'Name', width: 36 },
+];
+
+export const companySettingsColumns: Column[] = [
+  { key: 'Name', header: 'Name', width: 30 },
+  { key: 'OrganizationNumber', header: 'Org.nr', width: 14 },
+  { key: 'VATNumber', header: 'VAT number', width: 16 },
+  { key: 'Address', header: 'Address', width: 30 },
+  { key: 'ZipCode', header: 'Zip', width: 8 },
+  { key: 'City', header: 'City', width: 20 },
+  { key: 'Country', header: 'Country', width: 16 },
+  { key: 'Email', header: 'Email', width: 30 },
+  { key: 'Phone1', header: 'Phone', width: 16 },
+  { key: 'WWW', header: 'Web', width: 30 },
+  { key: 'BG', header: 'Bankgiro', width: 12 },
+  { key: 'PG', header: 'Plusgiro', width: 12 },
+  { key: 'IBAN', header: 'IBAN', width: 34 },
+  { key: 'BIC', header: 'BIC', width: 12 },
+  { key: 'TaxEnabled', header: 'F-tax', width: 6 },
+  { key: 'DatabaseNumber', header: 'Database', width: 10 },
+];
+
+export const meColumns: Column[] = [
+  { key: 'Id', header: 'Id', width: 36 },
+  { key: 'Name', header: 'Name', width: 30 },
+  { key: 'Email', header: 'Email', width: 30 },
+  { key: 'Locale', header: 'Locale', width: 8 },
+  { key: 'SysAdmin', header: 'SysAdmin', width: 9 },
+];
+
+export const euVatLimitColumns: Column[] = [
+  { key: 'Year', header: 'Year', width: 6 },
+  { key: 'Limit', header: 'Limit', width: 10 },
+  { key: 'TotalExclVat', header: 'Total excl. VAT', width: 16 },
+  { key: 'IsOverLimit', header: 'Over limit', width: 10 },
+];
+
+export const vacationDebtBasisColumns: Column[] = [
+  { key: 'Year', header: 'Year', width: 6 },
+  { key: 'Month', header: 'Month', width: 6 },
+  { key: 'LastDay', header: 'Last day', width: 12 },
+  { key: 'VoucherSeries', header: 'Series', width: 7 },
+  { key: 'VoucherNumber', header: 'Voucher', width: 8 },
+  { key: 'VoucherYear', header: 'Voucher year', width: 12 },
+];
+
+export const articleFileConnectionColumns: Column[] = [
+  { key: 'FileId', header: 'FileId', width: 36 },
+  { key: 'ArticleNumber', header: 'Article', width: 16 },
+];
+
+export const assetFileConnectionColumns: Column[] = [
+  { key: 'FileId', header: 'FileId', width: 36 },
+  { key: 'AssetId', header: 'Asset', width: 10 },
+  { key: 'Name', header: 'Name', width: 30 },
+];

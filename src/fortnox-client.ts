@@ -131,6 +131,8 @@ function endpointToScope(endpoint: string): string | undefined {
     attendancetransactions: 'salary',
     absencetransactions: 'salary',
     scheduletimes: 'salary',
+    expenses: 'salary',
+    vacationdebtbasis: 'salary',
   };
   for (const [prefix, scope] of Object.entries(mapping)) {
     if (path.startsWith(prefix)) return scope;

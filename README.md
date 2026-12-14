@@ -630,7 +630,7 @@ and supports `--dry-run` / `dryRun`. `noxctl fakturaservice` is an alias.
 | `noxctl financial-years get <id>`             | `fortnox_get_financialyear`   | Get a single financial year                   |
 | `noxctl financial-years locked-period`        | `fortnox_get_lockedperiod`    | Show through which date bookkeeping is locked |
 
-### Reference and setup data (read-only)
+### Reference and setup data
 
 The following command groups expose `list` and, where Fortnox provides it, `get` in
 both CLI and MCP: `currencies`, `units`, `modes-of-payments`,
@@ -638,11 +638,56 @@ both CLI and MCP: `currencies`, `units`, `modes-of-payments`,
 `predefined-voucher-series`, `account-charts`, `predefined-accounts`, and
 `customer-references`.
 
+Where Fortnox allows it, the same groups also write. These registers are shared by
+the whole company (a payment term or predefined account is used by every customer,
+invoice or automatic voucher that points at it), so every write prompts, needs
+`--yes` when piped (`confirm: true` in MCP), supports `--dry-run` / `dryRun`, and
+validates `--input` JSON against the MCP tool schema before anything is sent.
+
+| CLI group                   | MCP tools                                  | Writes                 |
+| --------------------------- | ------------------------------------------ | ---------------------- |
+| `currencies`                | `fortnox_{create,update,delete}_currency`  | create, update, delete |
+| `units`                     | `fortnox_{create,update,delete}_unit`      | create, update, delete |
+| `modes-of-payments`         | `fortnox_*_mode_of_payment`                | create, update, delete |
+| `terms-of-payments`         | `fortnox_*_term_of_payment`                | create, update, delete |
+| `ways-of-delivery`          | `fortnox_*_way_of_delivery`                | create, update, delete |
+| `terms-of-deliveries`       | `fortnox_*_term_of_delivery`               | create, update         |
+| `voucher-series`            | `fortnox_*_voucher_series`                 | create, update         |
+| `predefined-accounts`       | `fortnox_update_predefined_account`        | update                 |
+| `predefined-voucher-series` | `fortnox_update_predefined_voucher_series` | update                 |
+| `customer-references`       | `fortnox_*_customer_reference`             | create, update, delete |
+
 ```bash
 noxctl currencies list
 noxctl terms-of-payments get 30
-noxctl account-charts list
+echo '{"Code":"45","Description":"45 dagar netto"}' | noxctl terms-of-payments create --input - --dry-run
+echo '{"Account":1930}' | noxctl predefined-accounts update BG --input - --yes
 ```
+
+### Labels, templates, expense codes, and inbox senders
+
+| CLI                                                                     | MCP tool                                                           | Description                                               |
+| ----------------------------------------------------------------------- | ------------------------------------------------------------------ | --------------------------------------------------------- |
+| `noxctl labels list`                                                    | `fortnox_list_labels`                                              | List document labels                                      |
+| `noxctl labels create <description>`                                    | `fortnox_create_label`                                             | Create a label (mutation)                                 |
+| `noxctl labels update <id> <description>`                               | `fortnox_update_label`                                             | Rename a label (mutation)                                 |
+| `noxctl labels delete <id>`                                             | `fortnox_delete_label`                                             | Delete a label and its document connections (mutation)    |
+| `noxctl contract-templates list` / `get <templateNumber>`               | `fortnox_list_contract_templates`, `fortnox_get_contract_template` | List or get contract templates                            |
+| `noxctl contract-templates create --input <file>`                       | `fortnox_create_contract_template`                                 | Create a contract template (mutation)                     |
+| `noxctl contract-templates update <templateNumber> --input <file>`      | `fortnox_update_contract_template`                                 | Update a contract template (mutation)                     |
+| `noxctl expenses list` / `get <code>`                                   | `fortnox_list_expenses`, `fortnox_get_expense`                     | List or get payroll expense codes                         |
+| `noxctl expenses create --code <c> --text <t> --account <n>`            | `fortnox_create_expense`                                           | Create an expense code (mutation)                         |
+| `noxctl vacation-debt-basis <year> <month>`                             | `fortnox_get_vacation_debt_basis`                                  | Vacation debt basis for a posted payroll month (`salary`) |
+| `noxctl email-senders list`                                             | `fortnox_list_email_senders`                                       | Trusted and rejected inbox senders                        |
+| `noxctl email-senders add-trusted <email>`                              | `fortnox_create_trusted_email_sender`                              | Trust a sender for the company inbox (mutation)           |
+| `noxctl email-senders delete-trusted <id>`                              | `fortnox_delete_trusted_email_sender`                              | Remove a trusted sender (mutation)                        |
+| `noxctl articles file-connections [--article <n>]`                      | `fortnox_list_article_file_connections`                            | Files connected to articles                               |
+| `noxctl articles file-connection <fileId>`                              | `fortnox_get_article_file_connection`                              | One article file connection                               |
+| `noxctl articles connect-file <articleNumber> <fileId>`                 | `fortnox_create_article_file_connection`                           | Connect an archive/inbox file to an article (mutation)    |
+| `noxctl articles detach-file <fileId>`                                  | `fortnox_delete_article_file_connection`                           | Detach a file from its article (mutation)                 |
+| `noxctl asset-file-connections list [--asset <id>]`                     | `fortnox_list_asset_file_connections`                              | Files connected to fixed assets                           |
+| `noxctl asset-file-connections connect <assetId> <fileId> [--name <n>]` | `fortnox_create_asset_file_connection`                             | Connect a file to an asset (mutation)                     |
+| `noxctl asset-file-connections detach <fileId>`                         | `fortnox_delete_asset_file_connection`                             | Detach a file from its asset (mutation)                   |
 
 ### Accruals (periodiseringar)
 
@@ -706,9 +751,13 @@ and only replace an existing regular file when `--overwrite` is explicit.
 
 ### Company
 
-| CLI                   | MCP tool               | Description                                     |
-| --------------------- | ---------------------- | ----------------------------------------------- |
-| `noxctl company info` | `fortnox_company_info` | Company name, org number, address, and settings |
+| CLI                                              | MCP tool                       | Description                                                      |
+| ------------------------------------------------ | ------------------------------ | ---------------------------------------------------------------- |
+| `noxctl company info`                            | `fortnox_company_info`         | Company name, org number, address, and settings                  |
+| `noxctl company settings`                        | `fortnox_get_company_settings` | Company settings: addresses, org/VAT number, bank details, F-tax |
+| `noxctl company me`                              | `fortnox_get_me`               | The Fortnox user the access token belongs to                     |
+| `noxctl company print-templates [--type <type>]` | `fortnox_list_print_templates` | Print templates, optionally per document type                    |
+| `noxctl tax eu-vat-limit [--year <year>]`        | `fortnox_get_eu_vat_limit`     | EU distance-sales VAT threshold status                           |
 
 ### Utility
 
