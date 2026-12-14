@@ -276,4 +276,33 @@ describe('customer reference table (live-test finding)', () => {
     expect(text).toContain('Anna Andersson');
     expect(text).toContain('CustomerNumber');
   });
+
+  it('lists every reference row with all: true (Codex review)', async () => {
+    mockFetch({
+      CustomerReference: {
+        CustomerReferenceRows: [
+          { Id: 7, CustomerNumber: '10', Reference: 'Anna Andersson' },
+          { Id: 8, CustomerNumber: '11', Reference: 'Bo Berg' },
+        ],
+      },
+      MetaInformation: { '@TotalPages': 1, '@CurrentPage': 1, '@TotalResources': 2 },
+    });
+    const { client } = await setup();
+    const result = await client.callTool({
+      name: 'fortnox_list_customer_references',
+      arguments: { all: true },
+    });
+    expect(result.isError).not.toBe(true);
+    const text = textOf(result);
+    expect(text).toContain('Anna Andersson');
+    expect(text).toContain('Bo Berg');
+  });
+
+  it('does not offer CustomerNumber on a customer reference update (Codex review)', async () => {
+    const { client } = await setup();
+    const { tools } = await client.listTools();
+    const update = tools.find(({ name }) => name === 'fortnox_update_customer_reference');
+    expect(update).toBeDefined();
+    expect(Object.keys(update!.inputSchema.properties ?? {})).not.toContain('CustomerNumber');
+  });
 });

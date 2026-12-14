@@ -63,6 +63,22 @@ const contractTemplateFields = {
 };
 
 /**
+ * The ContractTemplate body a create or update accepts, shared with the CLI so
+ * --input JSON is validated the same way as the MCP tool. Unknown fields are rejected.
+ */
+export function contractTemplateBodySchema(mode: 'create' | 'update') {
+  return z
+    .object({
+      TemplateName:
+        mode === 'create'
+          ? z.string().max(1024).describe('Mallens namn')
+          : z.string().max(1024).optional().describe('Mallens namn'),
+      ...contractTemplateFields,
+    })
+    .strict();
+}
+
+/**
  * Labels, contract templates, expense codes, trusted email senders and the
  * company-level reads (settings, current user, print templates, EU VAT limit,
  * vacation debt basis). NOX-236.

@@ -164,7 +164,10 @@ function registerReferenceWriteTools(
         `Uppdatera ${definition.swedishName} i Fortnox. ${impact} ${CONFIRM_NOTE}`,
         {
           [identifierField]: z.string().describe(definition.identifier.description),
-          ...shapeWith(definition.fields, definition.updateRequired, definition.bodyIdentifier),
+          ...shapeWith(definition.fields, definition.updateRequired, [
+            ...(definition.bodyIdentifier ? [definition.bodyIdentifier] : []),
+            ...(definition.immutableOnUpdate ?? []),
+          ]),
           confirm: z.boolean().optional().describe('Bekräfta att posten ska uppdateras'),
           dryRun: z.boolean().optional().describe('Visa vad som skulle skickas utan att uppdatera'),
           includeRaw: z.boolean().optional().describe('Inkludera rå JSON från Fortnox'),

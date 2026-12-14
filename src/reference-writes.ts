@@ -26,6 +26,8 @@ export interface ReferenceWriteToolDefinition {
   updateRequired?: readonly string[];
   /** Field that is the identifier inside a create body (excluded from update). */
   bodyIdentifier?: string;
+  /** Body fields Fortnox does not allow an update to change. */
+  immutableOnUpdate?: readonly string[];
   create?: string;
   update?: string;
   delete?: string;
@@ -203,6 +205,7 @@ export const REFERENCE_WRITE_DEFINITIONS: readonly ReferenceWriteToolDefinition[
       Reference: text('Referens'),
     },
     createRequired: ['CustomerNumber', 'Reference'],
+    immutableOnUpdate: ['CustomerNumber'],
     create: 'createCustomerReference',
     update: 'updateCustomerReference',
     delete: 'deleteCustomerReference',
@@ -212,11 +215,14 @@ export const REFERENCE_WRITE_DEFINITIONS: readonly ReferenceWriteToolDefinition[
 export function shapeWith(
   fields: ZodRawShape,
   required: readonly string[] = [],
-  omit?: string,
+  omit?: string | readonly string[],
 ): ZodRawShape {
+  const omitted: readonly (string | undefined)[] = Array.isArray(omit)
+    ? omit
+    : [omit as string | undefined];
   const shape: Record<string, ZodType> = {};
   for (const [key, schema] of Object.entries(fields)) {
-    if (key === omit) continue;
+    if (omitted.includes(key)) continue;
     const field = schema as ZodType;
     shape[key] = required.includes(key) ? field : field.optional();
   }
@@ -235,7 +241,10 @@ export function referenceWriteBodySchema(
     .object(
       mode === 'create'
         ? shapeWith(definition.fields, definition.createRequired)
-        : shapeWith(definition.fields, definition.updateRequired, definition.bodyIdentifier),
+        : shapeWith(definition.fields, definition.updateRequired, [
+            ...(definition.bodyIdentifier ? [definition.bodyIdentifier] : []),
+            ...(definition.immutableOnUpdate ?? []),
+          ]),
     )
     .strict();
 }

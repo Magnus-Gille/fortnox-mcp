@@ -33,6 +33,7 @@ import { defaultFortnoxOperations } from './operations/index.js';
 import { prepareAccrualFields } from './operations/accruals.js';
 import { normalizeContractPayload } from './operations/contracts.js';
 import { REFERENCE_WRITE_DEFINITIONS, referenceWriteBodySchema } from './reference-writes.js';
+import { contractTemplateBodySchema } from './tools/setup.js';
 import {
   invoiceListColumns,
   invoiceDetailColumns,
@@ -6976,7 +6977,15 @@ for (const mode of ['create', 'update'] as const) {
         dryRun?: boolean;
       };
       const raw = opts.input === '-' ? readFileSync(0, 'utf-8') : readFileSync(opts.input, 'utf-8');
-      const fields = JSON.parse(raw) as Record<string, unknown>;
+      const parsed = contractTemplateBodySchema(mode).safeParse(JSON.parse(raw));
+      if (!parsed.success) {
+        throw new Error(
+          `Invalid contract template input: ${parsed.error.issues
+            .map((issue) => `${issue.path.join('.') || '(root)'}: ${issue.message}`)
+            .join('; ')}`,
+        );
+      }
+      const fields = parsed.data as Record<string, unknown>;
       const action =
         mode === 'create'
           ? `Create contract template ${JSON.stringify(fields.TemplateName ?? '')}`

@@ -74,6 +74,45 @@ describe('NOX-236 CLI commands', () => {
     expect(`${result.stderr}${result.stdout}`).toMatch(/Descriptoin|Description/);
   });
 
+  it('validates contract template input like the MCP tool (Codex review)', () => {
+    const run = (args: string[], body: unknown) =>
+      withHome((home) =>
+        spawnSync(
+          process.execPath,
+          [CLI_PATH, 'contract-templates', ...args, '--input', '-', '--dry-run'],
+          {
+            encoding: 'utf-8',
+            env: env(home),
+            input: JSON.stringify(body),
+            timeout: TIMEOUT,
+          },
+        ),
+      );
+    const missingName = run(['create'], { InvoiceInterval: 1 });
+    expect(missingName.status).not.toBe(0);
+    expect(`${missingName.stderr}${missingName.stdout}`).toMatch(/TemplateName/);
+    const unknown = run(['update', '3'], { InvoiceIntervall: 1 });
+    expect(unknown.status).not.toBe(0);
+    expect(`${unknown.stderr}${unknown.stdout}`).toMatch(/InvoiceIntervall/);
+  });
+
+  it('does not let a customer reference update change CustomerNumber (Codex review)', () => {
+    const result = withHome((home) =>
+      spawnSync(
+        process.execPath,
+        [CLI_PATH, 'customer-references', 'update', '7', '--input', '-', '--dry-run'],
+        {
+          encoding: 'utf-8',
+          env: env(home),
+          input: JSON.stringify({ CustomerNumber: '11', Reference: 'Anna' }),
+          timeout: TIMEOUT,
+        },
+      ),
+    );
+    expect(result.status).not.toBe(0);
+    expect(`${result.stderr}${result.stdout}`).toMatch(/CustomerNumber/);
+  });
+
   it('requires --yes for a settings delete when not on a TTY', () => {
     const result = withHome((home) =>
       spawnSync(process.execPath, [CLI_PATH, 'currencies', 'delete', 'USD'], {
