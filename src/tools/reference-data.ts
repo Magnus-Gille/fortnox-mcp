@@ -8,7 +8,7 @@ import {
   requireConfirmation,
   textResponse,
 } from '../tool-output.js';
-import { referenceDataColumns } from '../views.js';
+import { referenceColumnsFor } from '../views.js';
 import { REFERENCE_WRITE_DEFINITIONS, shapeWith } from '../reference-writes.js';
 
 export { REFERENCE_WRITE_DEFINITIONS } from '../reference-writes.js';
@@ -146,7 +146,12 @@ function registerReferenceWriteTools(
             item: Record<string, unknown>;
             raw: Record<string, unknown>;
           };
-          return detailResponse(result.item, referenceDataColumns, result.raw, Boolean(includeRaw));
+          return detailResponse(
+            result.item,
+            referenceColumnsFor(definition.id),
+            result.raw,
+            Boolean(includeRaw),
+          );
         },
       );
     }
@@ -179,7 +184,12 @@ function registerReferenceWriteTools(
             item: Record<string, unknown>;
             raw: Record<string, unknown>;
           };
-          return detailResponse(result.item, referenceDataColumns, result.raw, Boolean(includeRaw));
+          return detailResponse(
+            result.item,
+            referenceColumnsFor(definition.id),
+            result.raw,
+            Boolean(includeRaw),
+          );
         },
       );
     }
@@ -236,7 +246,7 @@ export function registerReferenceDataTools(
         if (!result) throw new Error(`Missing operation ${definition.listOperation}`);
         return listResponse(
           result.items,
-          referenceDataColumns,
+          referenceColumnsFor(definition.id),
           result.raw,
           result.raw.MetaInformation as Record<string, unknown> | undefined,
           includeRaw,
@@ -265,7 +275,7 @@ export function registerReferenceDataTools(
         if (!result) throw new Error(`Missing operation ${definition.getOperation}`);
         return detailResponse(
           result.item,
-          referenceDataColumns,
+          referenceColumnsFor(definition.id),
           result.raw,
           Boolean(dynamicArguments.includeRaw),
         );

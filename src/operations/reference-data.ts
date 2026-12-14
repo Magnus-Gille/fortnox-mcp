@@ -11,6 +11,23 @@ interface ReferenceDefinition {
   endpoint: string;
   listKey: string;
   singleKey?: string;
+  /** Rows nested inside the envelope (customer references: CustomerReferenceRows). */
+  rowsKey?: string;
+}
+
+type Row = Record<string, unknown>;
+
+/** Lift nested rows out of an envelope object such as CustomerReference. */
+function nestedRows(value: unknown, rowsKey: string | undefined): unknown {
+  if (!rowsKey || !value || typeof value !== 'object' || Array.isArray(value)) return value;
+  return (value as Row)[rowsKey] ?? [];
+}
+
+/** A single-row answer becomes that row; anything else is returned unchanged. */
+function singleRow(item: Row, rowsKey: string | undefined): Row {
+  if (!rowsKey) return item;
+  const rows = item[rowsKey];
+  return Array.isArray(rows) && rows.length === 1 ? (rows[0] as Row) : item;
 }
 
 function createReferenceReader(transport: FortnoxTransport, definition: ReferenceDefinition) {
@@ -20,8 +37,14 @@ function createReferenceReader(transport: FortnoxTransport, definition: Referenc
         definition.endpoint,
         definition.listKey,
       );
+      const flattened = definition.rowsKey
+        ? (items as unknown[]).flatMap((item) => {
+            const rows = nestedRows(item, definition.rowsKey);
+            return Array.isArray(rows) ? (rows as Row[]) : [];
+          })
+        : items;
       return {
-        items,
+        items: flattened,
         raw: {
           [definition.listKey]: items,
           MetaInformation: {
@@ -35,7 +58,7 @@ function createReferenceReader(transport: FortnoxTransport, definition: Referenc
     const raw = await transport.request<Record<string, unknown>>(definition.endpoint, {
       params: { page: params.page || 1, limit: params.limit || 100 },
     });
-    const value = raw[definition.listKey];
+    const value = nestedRows(raw[definition.listKey], definition.rowsKey);
     return { items: Array.isArray(value) ? value : value ? [value] : [], raw };
   }
 
@@ -44,7 +67,10 @@ function createReferenceReader(transport: FortnoxTransport, definition: Referenc
     const raw = await transport.request<Record<string, unknown>>(
       `${definition.endpoint}/${pathSegment('identifier', identifier)}`,
     );
-    return { item: (raw[definition.singleKey] ?? {}) as Record<string, unknown>, raw };
+    return {
+      item: singleRow((raw[definition.singleKey] ?? {}) as Row, definition.rowsKey),
+      raw,
+    };
   }
 
   return { list, get };
@@ -56,6 +82,7 @@ interface ReferenceWriteDefinition {
   requestKey: string;
   /** Envelope Fortnox answers with. */
   responseKey: string;
+  rowsKey?: string;
 }
 
 export interface ReferenceWriteResult {
@@ -69,7 +96,7 @@ function createReferenceWriter(transport: FortnoxTransport, definition: Referenc
   const unwrap = (raw: Record<string, unknown> | undefined): ReferenceWriteResult => {
     const response = raw ?? {};
     return {
-      item: (response[definition.responseKey] ?? {}) as Record<string, unknown>,
+      item: singleRow((response[definition.responseKey] ?? {}) as Row, definition.rowsKey),
       raw: response,
     };
   };
@@ -159,6 +186,7 @@ export function createReferenceDataOperations(transport: FortnoxTransport) {
     endpoint: 'customerreferences',
     listKey: 'CustomerReference',
     singleKey: 'CustomerReference',
+    rowsKey: 'CustomerReferenceRows',
   });
 
   const currencyWrites = createReferenceWriter(transport, writer('currencies', 'Currency'));
@@ -192,10 +220,10 @@ export function createReferenceDataOperations(transport: FortnoxTransport) {
     writer('predefinedvoucherseries', 'PreDefinedVoucherSeries'),
   );
   // Customer references take one row in and answer with the whole reference set.
-  const customerReferenceWrites = createReferenceWriter(
-    transport,
-    writer('customerreferences', 'CustomerReference', 'CustomerReferenceRow'),
-  );
+  const customerReferenceWrites = createReferenceWriter(transport, {
+    ...writer('customerreferences', 'CustomerReference', 'CustomerReferenceRow'),
+    rowsKey: 'CustomerReferenceRows',
+  });
 
   return {
     createCurrency: currencyWrites.create,

@@ -101,6 +101,7 @@ import {
   absenceTransactionDetailColumns,
   scheduleTimeDetailColumns,
   referenceDataColumns,
+  referenceColumnsFor,
   labelColumns,
   contractTemplateColumns,
   expenseColumns,
@@ -6753,7 +6754,7 @@ for (const definition of referenceResources) {
       const result = await list({ page: opts.page, limit: opts.limit, all: opts.all });
       outputList(
         result.items,
-        referenceDataColumns,
+        referenceColumnsFor(definition.command),
         json(),
         result.raw,
         result.raw.MetaInformation as Record<string, unknown> | undefined,
@@ -6767,7 +6768,12 @@ for (const definition of referenceResources) {
         const operations = defaultFortnoxOperations;
         const get = operations[definition.get];
         const result = await get(identifier);
-        outputDetail(result.item, referenceDataColumns, json(), definition.command);
+        outputDetail(
+          result.item,
+          referenceColumnsFor(definition.command),
+          json(),
+          definition.command,
+        );
       });
   }
   if ('write' in definition) addReferenceWriteCommands(resource, definition.write);
@@ -6819,7 +6825,12 @@ function addReferenceWriteCommands(resource: Command, writeId: string): void {
         )
           return;
         const result = await operations[operation]!(body);
-        outputDetail(result.item, referenceDataColumns, json(), definition.requestKey);
+        outputDetail(
+          result.item,
+          referenceColumnsFor(definition.id),
+          json(),
+          definition.requestKey,
+        );
       });
   }
 
@@ -6842,7 +6853,12 @@ function addReferenceWriteCommands(resource: Command, writeId: string): void {
         )
           return;
         const result = await operations[operation]!(identifier, body);
-        outputDetail(result.item, referenceDataColumns, json(), definition.requestKey);
+        outputDetail(
+          result.item,
+          referenceColumnsFor(definition.id),
+          json(),
+          definition.requestKey,
+        );
       });
   }
 

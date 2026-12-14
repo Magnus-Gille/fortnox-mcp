@@ -305,3 +305,24 @@ describe('article and asset file connections (NOX-236)', () => {
     expect(request).toHaveBeenLastCalledWith('assetfileconnections/f2', { method: 'DELETE' });
   });
 });
+
+describe('customer reference rows (live-test finding, NOX-236)', () => {
+  it('flattens CustomerReference.CustomerReferenceRows into list items and single rows', async () => {
+    const { request, transport } = fakeTransport();
+    const operations = createReferenceDataOperations(transport);
+    const rows = [
+      { Id: 1, CustomerNumber: '10', Reference: 'Anna' },
+      { Id: 2, CustomerNumber: '11', Reference: 'Bo' },
+    ];
+    request.mockResolvedValueOnce({ CustomerReference: { CustomerReferenceRows: rows } });
+    expect((await operations.listCustomerReferences()).items).toEqual(rows);
+
+    request.mockResolvedValueOnce({ CustomerReference: { CustomerReferenceRows: [rows[0]] } });
+    expect((await operations.getCustomerReference('1')).item).toEqual(rows[0]);
+
+    request.mockResolvedValueOnce({ CustomerReference: { CustomerReferenceRows: [rows[1]] } });
+    expect((await operations.createCustomerReference({ CustomerNumber: '11' })).item).toEqual(
+      rows[1],
+    );
+  });
+});

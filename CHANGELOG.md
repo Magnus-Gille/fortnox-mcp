@@ -42,6 +42,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Fixed
 
+- **`customer-references list` showed an empty table.** Fortnox nests the rows in
+  `CustomerReference.CustomerReferenceRows`; list, get and the new writes now return
+  those rows and show Id, CustomerNumber and Reference (CLI and MCP). Found in the
+  NOX-236 live test.
+
 - **Pilot: the payment adapter matches Accounted's real mark-paid response
   (NOX-211).** The route returns no `payment_id`, so every payment would have ended
   `target_unknown`. The payment's identity is now the voucher's `journal_entry_id`,

@@ -885,3 +885,14 @@ export const assetFileConnectionColumns: Column[] = [
   { key: 'AssetId', header: 'Asset', width: 10 },
   { key: 'Name', header: 'Name', width: 30 },
 ];
+
+export const customerReferenceColumns: Column[] = [
+  { key: 'Id', header: 'Id', width: 8 },
+  { key: 'CustomerNumber', header: 'CustomerNumber', width: 16 },
+  { key: 'Reference', header: 'Reference', width: 36 },
+];
+
+/** Table columns for a reference register; customer references have their own row shape. */
+export function referenceColumnsFor(resource: string): Column[] {
+  return /customer[-_]reference/.test(resource) ? customerReferenceColumns : referenceDataColumns;
+}

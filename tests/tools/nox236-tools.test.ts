@@ -259,3 +259,21 @@ describe('NOX-236 MCP tools', () => {
     expect(textOf(preview)).toContain('"AssetId": "7"');
   });
 });
+
+describe('customer reference table (live-test finding)', () => {
+  afterEach(() => vi.restoreAllMocks());
+
+  it('shows the nested reference rows instead of an empty Code/Name table', async () => {
+    mockFetch({
+      CustomerReference: {
+        CustomerReferenceRows: [{ Id: 7, CustomerNumber: '10', Reference: 'Anna Andersson' }],
+      },
+    });
+    const { client } = await setup();
+    const text = textOf(
+      await client.callTool({ name: 'fortnox_list_customer_references', arguments: {} }),
+    );
+    expect(text).toContain('Anna Andersson');
+    expect(text).toContain('CustomerNumber');
+  });
+});
