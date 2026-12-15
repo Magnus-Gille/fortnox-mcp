@@ -6806,6 +6806,7 @@ function addReferenceWriteCommands(resource: Command, writeId: string): void {
   };
   const scope = 'company-wide setting';
   const fields = Object.keys(definition.fields).join(', ');
+  const updateFields = Object.keys(referenceWriteBodySchema(definition, 'update').shape).join(', ');
 
   if (definition.create) {
     const operation = definition.create;
@@ -6840,7 +6841,7 @@ function addReferenceWriteCommands(resource: Command, writeId: string): void {
     resource
       .command(`update <${definition.identifier.field}>`)
       .description(`Update a ${definition.englishName} (${scope})`)
-      .requiredOption('--input <file>', `JSON with ${fields} (or - for stdin)`)
+      .requiredOption('--input <file>', `JSON with ${updateFields} (or - for stdin)`)
       .option('-y, --yes', 'Skip confirmation prompt')
       .option('--dry-run', 'Preview the exact payload without sending it')
       .action(async (identifier: string, opts) => {

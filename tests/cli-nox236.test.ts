@@ -111,6 +111,9 @@ describe('NOX-236 CLI commands', () => {
     );
     expect(result.status).not.toBe(0);
     expect(`${result.stderr}${result.stdout}`).toMatch(/CustomerNumber/);
+    const help = cli(['customer-references', 'update', '--help']);
+    expect(help).toMatch(/JSON with Reference/);
+    expect(help).not.toMatch(/CustomerNumber/);
   });
 
   it('requires --yes for a settings delete when not on a TTY', () => {
