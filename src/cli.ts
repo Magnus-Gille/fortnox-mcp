@@ -32,6 +32,8 @@ import { formatVoucherAttachmentOverview, formatVouchersWithRows } from './vouch
 import { defaultFortnoxOperations } from './operations/index.js';
 import { prepareAccrualFields } from './operations/accruals.js';
 import { normalizeContractPayload } from './operations/contracts.js';
+import { REFERENCE_WRITE_DEFINITIONS, referenceWriteBodySchema } from './reference-writes.js';
+import { contractTemplateBodySchema } from './tools/setup.js';
 import {
   invoiceListColumns,
   invoiceDetailColumns,
@@ -100,6 +102,18 @@ import {
   absenceTransactionDetailColumns,
   scheduleTimeDetailColumns,
   referenceDataColumns,
+  referenceColumnsFor,
+  labelColumns,
+  contractTemplateColumns,
+  expenseColumns,
+  emailSenderColumns,
+  printTemplateColumns,
+  companySettingsColumns,
+  meColumns,
+  euVatLimitColumns,
+  vacationDebtBasisColumns,
+  articleFileConnectionColumns,
+  assetFileConnectionColumns,
   inboxColumns,
   generalLedgerColumns,
 } from './views.js';
@@ -2082,6 +2096,15 @@ Example:
 const tax = program.command('tax').description('Informational tax and VAT reports');
 
 tax
+  .command('eu-vat-limit')
+  .description('Show EU distance-sales VAT threshold status for a year')
+  .option('--year <year>', 'Year (default: current year)', parsePositiveInteger)
+  .action(async (opts: { year?: number }) => {
+    const regulation = await defaultFortnoxOperations.getEuVatLimitRegulation({ year: opts.year });
+    outputDetail(regulation, euVatLimitColumns, json(), 'EUVatLimitRegulation');
+  });
+
+tax
   .command('report')
   .description('Show the VAT account report for a period (informational)')
   .option('--from <date>', 'From date (YYYY-MM-DD)')
@@ -3175,6 +3198,31 @@ company
     );
   });
 
+company
+  .command('settings')
+  .description('Get company settings (address, org/VAT number, bank details, F-tax)')
+  .action(async () => {
+    const settings = await defaultFortnoxOperations.getCompanySettings();
+    outputDetail(settings, companySettingsColumns, json(), 'CompanySettings');
+  });
+
+company
+  .command('me')
+  .description('Get the Fortnox user the access token belongs to')
+  .action(async () => {
+    const me = await defaultFortnoxOperations.getMe();
+    outputDetail(me, meColumns, json(), 'Me');
+  });
+
+company
+  .command('print-templates')
+  .description('List print templates')
+  .option('--type <type>', 'Document type, e.g. invoice, offer, order, cashinvoice, reminder')
+  .action(async (opts: { type?: string }) => {
+    const result = await defaultFortnoxOperations.listPrintTemplates({ type: opts.type });
+    outputList(result.items, printTemplateColumns, json(), result.raw);
+  });
+
 // --- vouchers ---
 const vouchers = program.command('vouchers').description('Voucher operations');
 
@@ -3534,6 +3582,55 @@ vouchers
     if (!(await confirmMutation(`Delete voucher file connection ${fileId}`, opts))) return;
     await deleteVoucherFileConnection(fileId);
     outputConfirmation(`Voucher file connection ${fileId} deleted.`, json(), {
+      FileId: fileId,
+      detached: true,
+    });
+  });
+
+articles
+  .command('file-connections')
+  .description('List files connected to articles')
+  .option('--article <articleNumber>', 'Only connections for this article')
+  .action(async (opts: { article?: string }) => {
+    const result = await defaultFortnoxOperations.listArticleFileConnections({
+      articleNumber: opts.article,
+    });
+    outputList(result.items, articleFileConnectionColumns, json(), result.raw);
+  });
+articles
+  .command('file-connection <fileId>')
+  .description('Get article file-connection metadata')
+  .action(async (fileId: string) => {
+    const connection = await defaultFortnoxOperations.getArticleFileConnection(fileId);
+    outputDetail(connection, articleFileConnectionColumns, json(), 'ArticleFileConnection');
+  });
+articles
+  .command('connect-file <articleNumber> <fileId>')
+  .description('Connect an existing archive or inbox file to an article')
+  .option('-y, --yes', 'Skip confirmation prompt')
+  .option('--dry-run', 'Preview exact payload')
+  .action(async (articleNumber: string, fileId: string, opts) => {
+    if (
+      !(await confirmMutation(`Connect file ${fileId} to article ${articleNumber}`, opts, {
+        ArticleFileConnection: { ArticleNumber: articleNumber, FileId: fileId },
+      }))
+    )
+      return;
+    const connection = await defaultFortnoxOperations.createArticleFileConnection(
+      articleNumber,
+      fileId,
+    );
+    outputDetail(connection, articleFileConnectionColumns, json(), 'ArticleFileConnection');
+  });
+articles
+  .command('detach-file <fileId>')
+  .description('Detach a file from its article')
+  .option('-y, --yes', 'Skip confirmation prompt')
+  .option('--dry-run', 'Preview without detaching')
+  .action(async (fileId: string, opts) => {
+    if (!(await confirmMutation(`Delete article file connection ${fileId}`, opts))) return;
+    await defaultFortnoxOperations.deleteArticleFileConnection(fileId);
+    outputConfirmation(`Article file connection ${fileId} deleted.`, json(), {
       FileId: fileId,
       detached: true,
     });
@@ -6570,43 +6667,56 @@ for (const definition of accrualResources) {
 const referenceResources = [
   {
     command: 'currencies',
+    write: 'currency',
     description: 'Currency reference data',
     list: 'listCurrencies',
     get: 'getCurrency',
   },
-  { command: 'units', description: 'Unit reference data', list: 'listUnits', get: 'getUnit' },
+  {
+    command: 'units',
+    write: 'unit',
+    description: 'Unit reference data',
+    list: 'listUnits',
+    get: 'getUnit',
+  },
   {
     command: 'modes-of-payments',
+    write: 'mode_of_payment',
     description: 'Payment mode reference data',
     list: 'listModesOfPayments',
     get: 'getModeOfPayment',
   },
   {
     command: 'terms-of-deliveries',
+    write: 'term_of_delivery',
     description: 'Delivery term reference data',
     list: 'listTermsOfDeliveries',
     get: 'getTermOfDelivery',
   },
   {
     command: 'terms-of-payments',
+    write: 'term_of_payment',
     description: 'Payment term reference data',
     list: 'listTermsOfPayments',
     get: 'getTermOfPayment',
   },
   {
     command: 'ways-of-delivery',
+    write: 'way_of_delivery',
     description: 'Delivery way reference data',
     list: 'listWaysOfDelivery',
     get: 'getWayOfDelivery',
   },
   {
     command: 'voucher-series',
+    write: 'voucher_series',
     description: 'Voucher series setup data',
     list: 'listVoucherSeries',
     get: 'getVoucherSeries',
   },
   {
     command: 'predefined-voucher-series',
+    write: 'predefined_voucher_series',
     description: 'Predefined voucher series',
     list: 'listPredefinedVoucherSeries',
     get: 'getPredefinedVoucherSeries',
@@ -6618,12 +6728,14 @@ const referenceResources = [
   },
   {
     command: 'predefined-accounts',
+    write: 'predefined_account',
     description: 'Predefined account setup',
     list: 'listPredefinedAccounts',
     get: 'getPredefinedAccount',
   },
   {
     command: 'customer-references',
+    write: 'customer_reference',
     description: 'Customer reference data',
     list: 'listCustomerReferences',
     get: 'getCustomerReference',
@@ -6643,7 +6755,7 @@ for (const definition of referenceResources) {
       const result = await list({ page: opts.page, limit: opts.limit, all: opts.all });
       outputList(
         result.items,
-        referenceDataColumns,
+        referenceColumnsFor(definition.command),
         json(),
         result.raw,
         result.raw.MetaInformation as Record<string, unknown> | undefined,
@@ -6657,10 +6769,390 @@ for (const definition of referenceResources) {
         const operations = defaultFortnoxOperations;
         const get = operations[definition.get];
         const result = await get(identifier);
-        outputDetail(result.item, referenceDataColumns, json(), definition.command);
+        outputDetail(
+          result.item,
+          referenceColumnsFor(definition.command),
+          json(),
+          definition.command,
+        );
+      });
+  }
+  if ('write' in definition) addReferenceWriteCommands(resource, definition.write);
+}
+
+/**
+ * create/update/delete for shared setup data (NOX-236). Each change reaches the
+ * whole company, so the prompt and dry run say so, and --input JSON is checked
+ * against the same schema as the MCP tool before anything is sent.
+ */
+function addReferenceWriteCommands(resource: Command, writeId: string): void {
+  const definition = REFERENCE_WRITE_DEFINITIONS.find(({ id }) => id === writeId);
+  if (!definition) throw new Error(`Unknown reference write definition ${writeId}`);
+  const operations = defaultFortnoxOperations as unknown as Record<
+    string,
+    (...args: unknown[]) => Promise<{ item: Record<string, unknown> }>
+  >;
+  const readInput = (input: string, mode: 'create' | 'update') => {
+    const text = input === '-' ? readFileSync(0, 'utf-8') : readFileSync(input, 'utf-8');
+    const parsed = referenceWriteBodySchema(definition, mode).safeParse(JSON.parse(text));
+    if (!parsed.success) {
+      throw new Error(
+        `Invalid ${definition.englishName} input: ${parsed.error.issues
+          .map((issue) => `${issue.path.join('.') || '(root)'}: ${issue.message}`)
+          .join('; ')}`,
+      );
+    }
+    return parsed.data as Record<string, unknown>;
+  };
+  const scope = 'company-wide setting';
+  const fields = Object.keys(definition.fields).join(', ');
+  const updateFields = Object.keys(referenceWriteBodySchema(definition, 'update').shape).join(', ');
+
+  if (definition.create) {
+    const operation = definition.create;
+    resource
+      .command('create')
+      .description(`Create a ${definition.englishName} (${scope})`)
+      .requiredOption('--input <file>', `JSON with ${fields} (or - for stdin)`)
+      .option('-y, --yes', 'Skip confirmation prompt')
+      .option('--dry-run', 'Preview the exact payload without sending it')
+      .action(async (opts) => {
+        const body = readInput(opts.input, 'create');
+        const label = definition.createRequired?.[0];
+        const name = label && body[label] !== undefined ? ` ${JSON.stringify(body[label])}` : '';
+        if (
+          !(await confirmMutation(`Create ${definition.englishName}${name} (${scope})`, opts, {
+            [definition.requestKey]: body,
+          }))
+        )
+          return;
+        const result = await operations[operation]!(body);
+        outputDetail(
+          result.item,
+          referenceColumnsFor(definition.id),
+          json(),
+          definition.requestKey,
+        );
+      });
+  }
+
+  if (definition.update) {
+    const operation = definition.update;
+    resource
+      .command(`update <${definition.identifier.field}>`)
+      .description(`Update a ${definition.englishName} (${scope})`)
+      .requiredOption('--input <file>', `JSON with ${updateFields} (or - for stdin)`)
+      .option('-y, --yes', 'Skip confirmation prompt')
+      .option('--dry-run', 'Preview the exact payload without sending it')
+      .action(async (identifier: string, opts) => {
+        const body = readInput(opts.input, 'update');
+        if (
+          !(await confirmMutation(
+            `Update ${definition.englishName} ${JSON.stringify(identifier)} (${scope})`,
+            opts,
+            { [definition.requestKey]: body },
+          ))
+        )
+          return;
+        const result = await operations[operation]!(identifier, body);
+        outputDetail(
+          result.item,
+          referenceColumnsFor(definition.id),
+          json(),
+          definition.requestKey,
+        );
+      });
+  }
+
+  if (definition.delete) {
+    const operation = definition.delete;
+    resource
+      .command(`delete <${definition.identifier.field}>`)
+      .description(`Delete a ${definition.englishName} (${scope})`)
+      .option('-y, --yes', 'Skip confirmation prompt')
+      .option('--dry-run', 'Preview the action without sending it')
+      .action(async (identifier: string, opts) => {
+        if (
+          !(await confirmMutation(
+            `Delete ${definition.englishName} ${JSON.stringify(identifier)} (${scope})`,
+            opts,
+          ))
+        )
+          return;
+        await operations[operation]!(identifier);
+        outputConfirmation(
+          `${definition.englishName} ${JSON.stringify(identifier)} deleted.`,
+          json(),
+          {
+            [definition.identifier.field]: identifier,
+            deleted: true,
+          },
+        );
       });
   }
 }
+
+// --- labels ---
+const labels = program.command('labels').description('Document labels shared by the company');
+labels
+  .command('list')
+  .description('List labels')
+  .action(async () => {
+    const result = await defaultFortnoxOperations.listLabels();
+    outputList(result.items, labelColumns, json(), result.raw);
+  });
+labels
+  .command('create <description>')
+  .description('Create a label (max 25 characters)')
+  .option('-y, --yes', 'Skip confirmation prompt')
+  .option('--dry-run', 'Preview the exact payload without sending it')
+  .action(async (description: string, opts) => {
+    if (
+      !(await confirmMutation(`Create label ${JSON.stringify(description)}`, opts, {
+        Label: { Description: description },
+      }))
+    )
+      return;
+    const label = await defaultFortnoxOperations.createLabel(description);
+    outputDetail(label, labelColumns, json(), 'Label');
+  });
+labels
+  .command('update <id> <description>')
+  .description('Rename a label; every document with the label shows the new text')
+  .option('-y, --yes', 'Skip confirmation prompt')
+  .option('--dry-run', 'Preview the exact payload without sending it')
+  .action(async (id: string, description: string, opts) => {
+    if (
+      !(await confirmMutation(`Update label ${id}`, opts, { Label: { Description: description } }))
+    )
+      return;
+    const label = await defaultFortnoxOperations.updateLabel(id, description);
+    outputDetail(label, labelColumns, json(), 'Label');
+  });
+labels
+  .command('delete <id>')
+  .description('Delete a label and its connections to documents permanently')
+  .option('-y, --yes', 'Skip confirmation prompt')
+  .option('--dry-run', 'Preview the action without sending it')
+  .action(async (id: string, opts) => {
+    if (!(await confirmMutation(`Delete label ${id} and its connections to documents`, opts)))
+      return;
+    await defaultFortnoxOperations.deleteLabel(id);
+    outputConfirmation(`Label ${id} deleted.`, json(), { Id: id, deleted: true });
+  });
+
+// --- contract templates ---
+const contractTemplates = program
+  .command('contract-templates')
+  .description('Contract (avtal) templates');
+contractTemplates
+  .command('list')
+  .description('List contract templates')
+  .action(async () => {
+    const result = await defaultFortnoxOperations.listContractTemplates();
+    outputList(result.items, contractTemplateColumns, json(), result.raw);
+  });
+contractTemplates
+  .command('get <templateNumber>')
+  .description('Get one contract template')
+  .action(async (templateNumber: string) => {
+    const template = await defaultFortnoxOperations.getContractTemplate(templateNumber);
+    outputDetail(template, contractTemplateColumns, json(), 'ContractTemplate');
+  });
+for (const mode of ['create', 'update'] as const) {
+  const command =
+    mode === 'create'
+      ? contractTemplates.command('create').description('Create a contract template')
+      : contractTemplates
+          .command('update <templateNumber>')
+          .description('Update a contract template (existing contracts are not changed)');
+  command
+    .requiredOption('--input <file>', 'ContractTemplate JSON (or - for stdin)')
+    .option('-y, --yes', 'Skip confirmation prompt')
+    .option('--dry-run', 'Preview the exact payload without sending it')
+    .action(async (...args: unknown[]) => {
+      const templateNumber = mode === 'update' ? (args[0] as string) : undefined;
+      const opts = args[mode === 'update' ? 1 : 0] as {
+        input: string;
+        yes?: boolean;
+        dryRun?: boolean;
+      };
+      const raw = opts.input === '-' ? readFileSync(0, 'utf-8') : readFileSync(opts.input, 'utf-8');
+      const parsed = contractTemplateBodySchema(mode).safeParse(JSON.parse(raw));
+      if (!parsed.success) {
+        throw new Error(
+          `Invalid contract template input: ${parsed.error.issues
+            .map((issue) => `${issue.path.join('.') || '(root)'}: ${issue.message}`)
+            .join('; ')}`,
+        );
+      }
+      const fields = parsed.data as Record<string, unknown>;
+      const action =
+        mode === 'create'
+          ? `Create contract template ${JSON.stringify(fields.TemplateName ?? '')}`
+          : `Update contract template ${templateNumber}`;
+      if (!(await confirmMutation(action, opts, { ContractTemplate: fields }))) return;
+      const template =
+        mode === 'create'
+          ? await defaultFortnoxOperations.createContractTemplate(fields)
+          : await defaultFortnoxOperations.updateContractTemplate(templateNumber!, fields);
+      outputDetail(template, contractTemplateColumns, json(), 'ContractTemplate');
+    });
+}
+
+// --- expenses (payroll expense codes) ---
+const expenses = program.command('expenses').description('Payroll expense codes (utlägg)');
+expenses
+  .command('list')
+  .description('List expense codes')
+  .action(async () => {
+    const result = await defaultFortnoxOperations.listExpenses();
+    outputList(
+      result.items,
+      expenseColumns,
+      json(),
+      result.raw,
+      result.raw.MetaInformation as Record<string, unknown> | undefined,
+    );
+  });
+expenses
+  .command('get <code>')
+  .description('Get one expense code')
+  .action(async (code: string) => {
+    const expense = await defaultFortnoxOperations.getExpense(code);
+    outputDetail(expense, expenseColumns, json(), 'Expense');
+  });
+expenses
+  .command('create')
+  .description('Create an expense code')
+  .requiredOption('--code <code>', 'Expense code')
+  .requiredOption('--text <text>', 'Name')
+  .requiredOption(
+    '--account <number>',
+    'Account the expense is booked against',
+    parsePositiveInteger,
+  )
+  .option('-y, --yes', 'Skip confirmation prompt')
+  .option('--dry-run', 'Preview the exact payload without sending it')
+  .action(async (opts) => {
+    const fields = {
+      Code: opts.code as string,
+      Text: opts.text as string,
+      Account: opts.account as number,
+    };
+    if (
+      !(await confirmMutation(`Create expense code ${JSON.stringify(fields.Code)}`, opts, {
+        Expense: fields,
+      }))
+    )
+      return;
+    const expense = await defaultFortnoxOperations.createExpense(fields);
+    outputDetail(expense, expenseColumns, json(), 'Expense');
+  });
+
+// --- vacation debt basis ---
+program
+  .command('vacation-debt-basis <year> <month>')
+  .description('Get the vacation debt basis for a posted payroll month')
+  .action(async (year: string, month: string) => {
+    const basis = await defaultFortnoxOperations.getVacationDebtBasis(
+      parsePositiveInteger(year),
+      parsePositiveInteger(month),
+    );
+    outputDetail(basis, vacationDebtBasisColumns, json(), 'VacationDebtBasis');
+  });
+
+// --- email senders ---
+const emailSenders = program
+  .command('email-senders')
+  .description('Trusted and rejected senders for the Fortnox inbox');
+emailSenders
+  .command('list')
+  .description('List trusted and rejected email senders')
+  .action(async () => {
+    const result = await defaultFortnoxOperations.listEmailSenders();
+    outputList(result.items, emailSenderColumns, json(), result.raw);
+  });
+emailSenders
+  .command('add-trusted <email>')
+  .description('Trust a sender: its mail reaches the company inbox without review (company-wide)')
+  .option('-y, --yes', 'Skip confirmation prompt')
+  .option('--dry-run', 'Preview the exact payload without sending it')
+  .action(async (email: string, opts) => {
+    if (
+      !(await confirmMutation(
+        `Trust email sender ${JSON.stringify(email)} for the company inbox (company-wide security setting)`,
+        opts,
+        { TrustedSender: { Email: email } },
+      ))
+    )
+      return;
+    const sender = await defaultFortnoxOperations.addTrustedEmailSender(email);
+    outputDetail(sender, emailSenderColumns, json(), 'TrustedSender');
+  });
+emailSenders
+  .command('delete-trusted <id>')
+  .description('Remove a trusted sender (company-wide)')
+  .option('-y, --yes', 'Skip confirmation prompt')
+  .option('--dry-run', 'Preview the action without sending it')
+  .action(async (id: string, opts) => {
+    if (
+      !(await confirmMutation(
+        `Remove trusted email sender ${id} (company-wide security setting)`,
+        opts,
+      ))
+    )
+      return;
+    await defaultFortnoxOperations.deleteTrustedEmailSender(id);
+    outputConfirmation(`Trusted email sender ${id} removed.`, json(), { Id: id, deleted: true });
+  });
+
+// --- asset file connections ---
+const assetFileConnections = program
+  .command('asset-file-connections')
+  .description('Files connected to fixed assets');
+assetFileConnections
+  .command('list')
+  .description('List asset file connections')
+  .option('--asset <assetId>', 'Only connections for this asset')
+  .action(async (opts: { asset?: string }) => {
+    const result = await defaultFortnoxOperations.listAssetFileConnections({ assetId: opts.asset });
+    outputList(result.items, assetFileConnectionColumns, json(), result.raw);
+  });
+assetFileConnections
+  .command('connect <assetId> <fileId>')
+  .description('Connect an existing archive or inbox file to an asset')
+  .option('--name <name>', 'Name of the connection')
+  .option('-y, --yes', 'Skip confirmation prompt')
+  .option('--dry-run', 'Preview the exact payload without sending it')
+  .action(async (assetId: string, fileId: string, opts) => {
+    const payload = {
+      AssetId: assetId,
+      FileId: fileId,
+      ...(opts.name === undefined ? {} : { Name: opts.name as string }),
+    };
+    if (!(await confirmMutation(`Connect file ${fileId} to asset ${assetId}`, opts, payload)))
+      return;
+    const connection = await defaultFortnoxOperations.createAssetFileConnection(
+      assetId,
+      fileId,
+      opts.name,
+    );
+    outputDetail(connection, assetFileConnectionColumns, json(), 'AssetFileConnection');
+  });
+assetFileConnections
+  .command('detach <fileId>')
+  .description('Remove a file connection from its asset')
+  .option('-y, --yes', 'Skip confirmation prompt')
+  .option('--dry-run', 'Preview the action without sending it')
+  .action(async (fileId: string, opts) => {
+    if (!(await confirmMutation(`Delete asset file connection ${fileId}`, opts))) return;
+    await defaultFortnoxOperations.deleteAssetFileConnection(fileId);
+    outputConfirmation(`Asset file connection ${fileId} deleted.`, json(), {
+      FileId: fileId,
+      detached: true,
+    });
+  });
 
 // --- analytics ---
 const analytics = program

@@ -197,6 +197,115 @@ export const SCHEMA_AUDIT_MAPPINGS: readonly SchemaAuditMapping[] = [
     toolSchemaPointer: '/properties/operations',
     specSchemaName: 'Recurring-API_JsonPatchDocument',
   },
+  // NOX-236: setup data, small families and file connections.
+  root('currency-create', 'fortnox_create_currency', 'fortnox_CurrencySinglePayloadItem'),
+  root('currency-update', 'fortnox_update_currency', 'fortnox_CurrencySinglePayloadItem'),
+  root('unit-create', 'fortnox_create_unit', 'fortnox_UnitSinglePayloadItem'),
+  root('unit-update', 'fortnox_update_unit', 'fortnox_UnitSinglePayloadItem'),
+  root(
+    'mode-of-payment-create',
+    'fortnox_create_mode_of_payment',
+    'fortnox_ModeOfPaymentSinglePayloadItem',
+  ),
+  root(
+    'mode-of-payment-update',
+    'fortnox_update_mode_of_payment',
+    'fortnox_ModeOfPaymentSinglePayloadItem',
+  ),
+  root(
+    'term-of-payment-create',
+    'fortnox_create_term_of_payment',
+    'fortnox_TermsOfPaymentSinglePayloadItem',
+  ),
+  root(
+    'term-of-payment-update',
+    'fortnox_update_term_of_payment',
+    'fortnox_TermsOfPaymentSinglePayloadItem',
+  ),
+  root(
+    'way-of-delivery-create',
+    'fortnox_create_way_of_delivery',
+    'fortnox_WayOfDeliverySinglePayloadItem',
+  ),
+  root(
+    'way-of-delivery-update',
+    'fortnox_update_way_of_delivery',
+    'fortnox_WayOfDeliverySinglePayloadItem',
+  ),
+  root(
+    'term-of-delivery-create',
+    'fortnox_create_term_of_delivery',
+    'fortnox_Kf_TermsOfDeliverySinglePayloadItem',
+  ),
+  root(
+    'term-of-delivery-update',
+    'fortnox_update_term_of_delivery',
+    'fortnox_Kf_TermsOfDeliverySinglePayloadItem',
+  ),
+  root(
+    'voucher-series-create',
+    'fortnox_create_voucher_series',
+    'fortnox_Bf_VoucherSeriesSinglePayloadItem',
+  ),
+  root(
+    'voucher-series-update',
+    'fortnox_update_voucher_series',
+    'fortnox_Bf_VoucherSeriesSinglePayloadItem',
+  ),
+  root(
+    'predefined-account-update',
+    'fortnox_update_predefined_account',
+    'fortnox_PreDefinedAccountSinglePayloadItem',
+  ),
+  root(
+    'predefined-voucher-series-update',
+    'fortnox_update_predefined_voucher_series',
+    'fortnox_Bf_PreDefinedVoucherSeriesSinglePayloadItem',
+  ),
+  root(
+    'customer-reference-create',
+    'fortnox_create_customer_reference',
+    'fortnox_Kf_CustomerReferenceRowRow',
+  ),
+  root(
+    'customer-reference-update',
+    'fortnox_update_customer_reference',
+    'fortnox_Kf_CustomerReferenceRowRow',
+  ),
+  root('label-create', 'fortnox_create_label', 'fortnox_DocumentTagSinglePayloadItem'),
+  root('label-update', 'fortnox_update_label', 'fortnox_DocumentTagSinglePayloadItem'),
+  root(
+    'contract-template-create',
+    'fortnox_create_contract_template',
+    'fortnox_ContractInvoice_ContractTemplateSinglePayloadItem',
+  ),
+  root(
+    'contract-template-update',
+    'fortnox_update_contract_template',
+    'fortnox_ContractInvoice_ContractTemplateSinglePayloadItem',
+  ),
+  root('expense-create', 'fortnox_create_expense', 'fortnox_Lon_ExpensesSinglePayloadItem'),
+  root(
+    'trusted-email-sender-create',
+    'fortnox_create_trusted_email_sender',
+    'fortnox_Da_EmailSenderSingleItem',
+  ),
+  root(
+    'article-file-connection-create',
+    'fortnox_create_article_file_connection',
+    'fortnox_Da_ArticleFileConnectionSinglePayloadItem',
+  ),
+  root(
+    'asset-file-connection-create',
+    'fortnox_create_asset_file_connection',
+    'fortnox_Da_AssetFileConnectionCreatePayload',
+  ),
+  {
+    id: 'contract-template-row',
+    toolName: 'fortnox_create_contract_template',
+    toolSchemaPointer: '/properties/InvoiceRows/items',
+    specSchemaName: 'fortnox_ContractInvoice_ContractTemplateRowSinglePayloadItem',
+  },
   // Preserve the original high-risk nested mapping IDs and their history.
   {
     id: 'invoice-row',
@@ -341,6 +450,32 @@ export const SCHEMA_AUDIT_EXCEPTIONS: readonly MutationAuditException[] = [
   action('contract-accrual-delete', 'fortnox_delete_contract_accrual', 'Identifier-only delete.'),
   action('cost-center-delete', 'fortnox_delete_costcenter', 'Identifier-only delete.'),
   action('customer-delete', 'fortnox_delete_customer', 'Identifier-only delete.'),
+  action('currency-delete', 'fortnox_delete_currency', 'Identifier-only delete.'),
+  action('unit-delete', 'fortnox_delete_unit', 'Identifier-only delete.'),
+  action('mode-of-payment-delete', 'fortnox_delete_mode_of_payment', 'Identifier-only delete.'),
+  action('term-of-payment-delete', 'fortnox_delete_term_of_payment', 'Identifier-only delete.'),
+  action('way-of-delivery-delete', 'fortnox_delete_way_of_delivery', 'Identifier-only delete.'),
+  action(
+    'customer-reference-delete',
+    'fortnox_delete_customer_reference',
+    'Identifier-only delete.',
+  ),
+  action('label-delete', 'fortnox_delete_label', 'Identifier-only delete.'),
+  action(
+    'trusted-email-sender-delete',
+    'fortnox_delete_trusted_email_sender',
+    'Identifier-only delete.',
+  ),
+  action(
+    'article-file-connection-delete',
+    'fortnox_delete_article_file_connection',
+    'Identifier-only delete.',
+  ),
+  action(
+    'asset-file-connection-delete',
+    'fortnox_delete_asset_file_connection',
+    'Identifier-only delete.',
+  ),
   action('inbox-entry-delete', 'fortnox_delete_inbox_entry', 'Identifier-only delete.'),
   action('invoice-accrual-delete', 'fortnox_delete_invoice_accrual', 'Identifier-only delete.'),
   action('invoice-payment-delete', 'fortnox_delete_invoice_payment', 'Identifier-only delete.'),

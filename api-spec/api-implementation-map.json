@@ -208,18 +208,49 @@
     {
       "id": "fortnox-articlefileconnections",
       "tagHash": "514a6f588c21942199514185749cf11c39f86644f4754fa0469128670923af8c",
-      "classification": "excluded",
+      "classification": "complete",
       "operations": {
-        "implemented": [],
-        "missing": [],
-        "excluded": [
+        "implemented": [
           "2d98a8cf029ec0450a06444c7b23cce9bd93bc1f7c6f8ce6a851fae876fb729c",
           "50a2d228e917042e6ef4c892c41687930106be4bed7fc7721904769468443b9b",
           "68ff77e214a60b17f005eee5fdb1a5083bad4dbbec78dcb86df7cc2f0d7d5890",
           "cb9d9a4a78380579a09610d8138f6ecd5b9b8391d891c5119bb6fd14aca81a72"
-        ]
+        ],
+        "missing": [],
+        "excluded": []
       },
-      "rationale": "This product family is explicitly outside the initial open-source core API boundary."
+      "evidence": {
+        "operationExports": [
+          "listArticleFileConnections",
+          "getArticleFileConnection",
+          "createArticleFileConnection",
+          "deleteArticleFileConnection"
+        ],
+        "mcpTools": [
+          "fortnox_list_article_file_connections",
+          "fortnox_get_article_file_connection",
+          "fortnox_create_article_file_connection",
+          "fortnox_delete_article_file_connection"
+        ],
+        "cliCommands": [
+          [
+            "articles",
+            "file-connections"
+          ],
+          [
+            "articles",
+            "file-connection"
+          ],
+          [
+            "articles",
+            "connect-file"
+          ],
+          [
+            "articles",
+            "detach-file"
+          ]
+        ]
+      }
     },
     {
       "id": "fortnox-articles",
@@ -321,17 +352,42 @@
     {
       "id": "fortnox-assetfileconnection",
       "tagHash": "3ec44f85556b60cae7540efb52c7953176fd7a1f02baa265977faf2587578e71",
-      "classification": "excluded",
+      "classification": "complete",
       "operations": {
-        "implemented": [],
-        "missing": [],
-        "excluded": [
+        "implemented": [
           "184d47db5f50333aa4ff48e54fffe830943e017a2d0e2dc50449e9c397ca2f07",
           "3eb4556ce843c5862c5f8e27b1d5a0b1557b757f4ec0ed6e62a42b092a1a65de",
           "bd9c00ea8b95e7d634456b49bddff854922cd54b7bdc9363387d88cc10f3843b"
-        ]
+        ],
+        "missing": [],
+        "excluded": []
       },
-      "rationale": "This product family is explicitly outside the initial open-source core API boundary."
+      "evidence": {
+        "operationExports": [
+          "listAssetFileConnections",
+          "createAssetFileConnection",
+          "deleteAssetFileConnection"
+        ],
+        "mcpTools": [
+          "fortnox_list_asset_file_connections",
+          "fortnox_create_asset_file_connection",
+          "fortnox_delete_asset_file_connection"
+        ],
+        "cliCommands": [
+          [
+            "asset-file-connections",
+            "list"
+          ],
+          [
+            "asset-file-connections",
+            "connect"
+          ],
+          [
+            "asset-file-connections",
+            "detach"
+          ]
+        ]
+      }
     },
     {
       "id": "fortnox-assets",
@@ -434,15 +490,28 @@
     {
       "id": "fortnox-companysettings",
       "tagHash": "9e8b0b01c1067e03fdd205f3b9ecb6a27493cb13b9a8f075a5669daf89ce6072",
-      "classification": "excluded",
+      "classification": "complete",
       "operations": {
-        "implemented": [],
-        "missing": [],
-        "excluded": [
+        "implemented": [
           "a3fcef131aa4e14fc48bc081dad044afd605cbe7394884e0ba3ce23d6348952f"
-        ]
+        ],
+        "missing": [],
+        "excluded": []
       },
-      "rationale": "This product family is explicitly outside the initial open-source core API boundary."
+      "evidence": {
+        "operationExports": [
+          "getCompanySettings"
+        ],
+        "mcpTools": [
+          "fortnox_get_company_settings"
+        ],
+        "cliCommands": [
+          [
+            "company",
+            "settings"
+          ]
+        ]
+      }
     },
     {
       "id": "fortnox-contractaccruals",
@@ -509,18 +578,49 @@
     {
       "id": "fortnox-contracttemplates",
       "tagHash": "d83caaf5db3a182680c5be8a6277e3bf030678761ff41508e0f31336efda0c6d",
-      "classification": "excluded",
+      "classification": "complete",
       "operations": {
-        "implemented": [],
-        "missing": [],
-        "excluded": [
+        "implemented": [
           "537a7e5ce90ac63dfe027d565fd8bd4c5fed3e176be52ca500b0d38da33f55a8",
           "574f05ac58ef4376298d696ee361c259e2b2aaba57677ca7bc15ec9e1c58f31c",
           "6f3eddd5c34b9577c4c7520f4beb06e95cba561515ae10a193fb4df36eec1f16",
           "78f1af1e71d478d4f8a8ef0a3a94a1505998137478a272606ca4522ac6ec2ef8"
-        ]
+        ],
+        "missing": [],
+        "excluded": []
       },
-      "rationale": "This product family is explicitly outside the initial open-source core API boundary."
+      "evidence": {
+        "operationExports": [
+          "listContractTemplates",
+          "getContractTemplate",
+          "createContractTemplate",
+          "updateContractTemplate"
+        ],
+        "mcpTools": [
+          "fortnox_list_contract_templates",
+          "fortnox_get_contract_template",
+          "fortnox_create_contract_template",
+          "fortnox_update_contract_template"
+        ],
+        "cliCommands": [
+          [
+            "contract-templates",
+            "list"
+          ],
+          [
+            "contract-templates",
+            "get"
+          ],
+          [
+            "contract-templates",
+            "create"
+          ],
+          [
+            "contract-templates",
+            "update"
+          ]
+        ]
+      }
     },
     {
       "id": "fortnox-costcenters",
@@ -558,31 +658,47 @@
       "classification": "complete",
       "operations": {
         "implemented": [
+          "6ac749db29d23fc2f02aa2e15dedff9fdc8aee515c8e485998b994458df88077",
           "6f61226e4030038336bc0b61327df089e95d2bd6d37222692de1df73b2bfbfff",
+          "7df178af48e123a5947aa37551644c8a7d8a94eb60bdea12cf4c6f0b51a19238",
+          "82799e49a7a93f7b3543d15318015860ac204156851ff7189560398c5182eff3",
           "d1fee5647415ea4c1e4f642be900b0ee326b7665186f1620aa7ef234228ec3dc"
         ],
         "missing": [],
-        "excluded": [
-          "6ac749db29d23fc2f02aa2e15dedff9fdc8aee515c8e485998b994458df88077",
-          "7df178af48e123a5947aa37551644c8a7d8a94eb60bdea12cf4c6f0b51a19238",
-          "82799e49a7a93f7b3543d15318015860ac204156851ff7189560398c5182eff3"
-        ]
+        "excluded": []
       },
       "evidence": {
         "operationExports": [
-          "listCurrencies"
+          "listCurrencies",
+          "createCurrency",
+          "updateCurrency",
+          "deleteCurrency"
         ],
         "mcpTools": [
-          "fortnox_list_currencies"
+          "fortnox_list_currencies",
+          "fortnox_create_currency",
+          "fortnox_update_currency",
+          "fortnox_delete_currency"
         ],
         "cliCommands": [
           [
             "currencies",
             "list"
+          ],
+          [
+            "currencies",
+            "create"
+          ],
+          [
+            "currencies",
+            "update"
+          ],
+          [
+            "currencies",
+            "delete"
           ]
         ]
-      },
-      "rationale": "Reference and setup data is read-first; shared configuration mutations are explicitly outside the v1 core boundary."
+      }
     },
     {
       "id": "fortnox-customerreferences",
@@ -591,30 +707,46 @@
       "operations": {
         "implemented": [
           "1728519ce60fcd1c3d53fec2f1922d9e03c25d237229bdd6aaa5d8002db780c4",
-          "db98ba612503fb4461325a16bb2aab241c6c8126071b9735866b4aebf82d24e5"
-        ],
-        "missing": [],
-        "excluded": [
           "3cd48816beaf9030088bb27876c75878fa3391d447aeef2ac2c14fd6a79151a4",
           "b56601e726cab5f93c6e3e0b2860aca9c2ccf241d8bb4292afa9c405ab6a9044",
+          "db98ba612503fb4461325a16bb2aab241c6c8126071b9735866b4aebf82d24e5",
           "ec3d4a73f2791f8e357dfc2af2e3844776810f1ca692d019ee362bd522807719"
-        ]
+        ],
+        "missing": [],
+        "excluded": []
       },
       "evidence": {
         "operationExports": [
-          "listCustomerReferences"
+          "listCustomerReferences",
+          "createCustomerReference",
+          "updateCustomerReference",
+          "deleteCustomerReference"
         ],
         "mcpTools": [
-          "fortnox_list_customer_references"
+          "fortnox_list_customer_references",
+          "fortnox_create_customer_reference",
+          "fortnox_update_customer_reference",
+          "fortnox_delete_customer_reference"
         ],
         "cliCommands": [
           [
             "customer-references",
             "list"
+          ],
+          [
+            "customer-references",
+            "create"
+          ],
+          [
+            "customer-references",
+            "update"
+          ],
+          [
+            "customer-references",
+            "delete"
           ]
         ]
-      },
-      "rationale": "Reference and setup data is read-first; shared configuration mutations are explicitly outside the v1 core boundary."
+      }
     },
     {
       "id": "fortnox-customers",
@@ -678,30 +810,68 @@
     {
       "id": "fortnox-euvatlimitregulation",
       "tagHash": "2a0d2b9868eca27e6fb106740007e213f1c229b07b4766e60970f2f5fbe398f5",
-      "classification": "excluded",
+      "classification": "complete",
       "operations": {
-        "implemented": [],
-        "missing": [],
-        "excluded": [
+        "implemented": [
           "c077a9aca6b16f404f114cd1c9e081e31f9707f79c33f21644388dde91e8999b"
-        ]
+        ],
+        "missing": [],
+        "excluded": []
       },
-      "rationale": "This product family is explicitly outside the initial open-source core API boundary."
+      "evidence": {
+        "operationExports": [
+          "getEuVatLimitRegulation"
+        ],
+        "mcpTools": [
+          "fortnox_get_eu_vat_limit"
+        ],
+        "cliCommands": [
+          [
+            "tax",
+            "eu-vat-limit"
+          ]
+        ]
+      }
     },
     {
       "id": "fortnox-expenses",
       "tagHash": "f0a29aeb859b575f6be101239a35ff18b8b43635d1ac76e470eabc0a61766bca",
-      "classification": "excluded",
+      "classification": "complete",
       "operations": {
-        "implemented": [],
-        "missing": [],
-        "excluded": [
+        "implemented": [
           "1ac84fbf7b977c909e06ad1190a990a46ad86ff2068ff532111cdcfe90e667c1",
           "4cf581472f9c85b0940157a55d3a1886129c4cef735e5026ee3c7768d5fdef6c",
           "dfec136397f65efc187be5eb496441ef6c24b36c0b25f4be564695d02c84eb01"
-        ]
+        ],
+        "missing": [],
+        "excluded": []
       },
-      "rationale": "This product family is explicitly outside the initial open-source core API boundary."
+      "evidence": {
+        "operationExports": [
+          "listExpenses",
+          "getExpense",
+          "createExpense"
+        ],
+        "mcpTools": [
+          "fortnox_list_expenses",
+          "fortnox_get_expense",
+          "fortnox_create_expense"
+        ],
+        "cliCommands": [
+          [
+            "expenses",
+            "list"
+          ],
+          [
+            "expenses",
+            "get"
+          ],
+          [
+            "expenses",
+            "create"
+          ]
+        ]
+      }
     },
     {
       "id": "fortnox-financeinvoices",
@@ -976,18 +1146,49 @@
     {
       "id": "fortnox-labels",
       "tagHash": "ea4801a5d0fe0369833d0058daeb89eeed1d16cbeae93a84844085a4a5630b00",
-      "classification": "excluded",
+      "classification": "complete",
       "operations": {
-        "implemented": [],
-        "missing": [],
-        "excluded": [
+        "implemented": [
           "126364cd81f4f2ba6435b90a8f20a3a5329482d2bbaafc6e671b00838081094e",
           "5b6095435b24a9bbf75077c113f73c7ad96075280fb5e5b146f0f18f9e2493fb",
           "8edcae2b0daec67caad2db8b69ed3b8f16feb627124378a7b6a810a3248b168a",
           "e0f721f49022e61f9f339edd3fc43ca8b73f8cfbd08b5a2d5c4bfbe2b8bf72e4"
-        ]
+        ],
+        "missing": [],
+        "excluded": []
       },
-      "rationale": "This product family is explicitly outside the initial open-source core API boundary."
+      "evidence": {
+        "operationExports": [
+          "listLabels",
+          "createLabel",
+          "updateLabel",
+          "deleteLabel"
+        ],
+        "mcpTools": [
+          "fortnox_list_labels",
+          "fortnox_create_label",
+          "fortnox_update_label",
+          "fortnox_delete_label"
+        ],
+        "cliCommands": [
+          [
+            "labels",
+            "list"
+          ],
+          [
+            "labels",
+            "create"
+          ],
+          [
+            "labels",
+            "update"
+          ],
+          [
+            "labels",
+            "delete"
+          ]
+        ]
+      }
     },
     {
       "id": "fortnox-lockedperiod",
@@ -1017,15 +1218,28 @@
     {
       "id": "fortnox-me",
       "tagHash": "7db403cf1acd9a30d38caf7b8d502bda67ce48b6933ddfa7ef491d293aff9515",
-      "classification": "excluded",
+      "classification": "complete",
       "operations": {
-        "implemented": [],
-        "missing": [],
-        "excluded": [
+        "implemented": [
           "81431b911353616e7ad355c8060f5e700965afea589d9105cc04ba310b7ff3f2"
-        ]
+        ],
+        "missing": [],
+        "excluded": []
       },
-      "rationale": "This product family is explicitly outside the initial open-source core API boundary."
+      "evidence": {
+        "operationExports": [
+          "getMe"
+        ],
+        "mcpTools": [
+          "fortnox_get_me"
+        ],
+        "cliCommands": [
+          [
+            "company",
+            "me"
+          ]
+        ]
+      }
     },
     {
       "id": "fortnox-modesofpayments",
@@ -1033,31 +1247,47 @@
       "classification": "complete",
       "operations": {
         "implemented": [
+          "37f668c2e4aace49d7756d8093ec82852d15811f4396d01d63b04a15e29b30cd",
+          "94c1e7d70ad44d2a497afb6e202cbb46007f9afb9c37dc330c54a349ed71019f",
           "b8bb70d2fa44a914035d382632b4605b8680bc17d191558a7ae2fed25ad682c8",
+          "b9250becdd42c8982452c36cadd5fa0b247925ff2e90d2ae3a48664018a0981f",
           "d1dfbfd602fe5cf83eb41c8dd35eb7b525bf536f753f0bee12e6713c2d33e0da"
         ],
         "missing": [],
-        "excluded": [
-          "37f668c2e4aace49d7756d8093ec82852d15811f4396d01d63b04a15e29b30cd",
-          "94c1e7d70ad44d2a497afb6e202cbb46007f9afb9c37dc330c54a349ed71019f",
-          "b9250becdd42c8982452c36cadd5fa0b247925ff2e90d2ae3a48664018a0981f"
-        ]
+        "excluded": []
       },
       "evidence": {
         "operationExports": [
-          "listModesOfPayments"
+          "listModesOfPayments",
+          "createModeOfPayment",
+          "updateModeOfPayment",
+          "deleteModeOfPayment"
         ],
         "mcpTools": [
-          "fortnox_list_modes_of_payments"
+          "fortnox_list_modes_of_payments",
+          "fortnox_create_mode_of_payment",
+          "fortnox_update_mode_of_payment",
+          "fortnox_delete_mode_of_payment"
         ],
         "cliCommands": [
           [
             "modes-of-payments",
             "list"
+          ],
+          [
+            "modes-of-payments",
+            "create"
+          ],
+          [
+            "modes-of-payments",
+            "update"
+          ],
+          [
+            "modes-of-payments",
+            "delete"
           ]
         ]
-      },
-      "rationale": "Reference and setup data is read-first; shared configuration mutations are explicitly outside the v1 core boundary."
+      }
     },
     {
       "id": "fortnox-offers",
@@ -1210,28 +1440,32 @@
       "operations": {
         "implemented": [
           "44785f8aa1082dd6bda7f112a6296f63a5d66d9771960fd2489dfd272739d59b",
-          "56bea4dd7a41dd716906517a26c4d24e59fe581eff026a0a087952d9a70c4687"
+          "56bea4dd7a41dd716906517a26c4d24e59fe581eff026a0a087952d9a70c4687",
+          "dad2ca31a157cf44704d1a0fb16fe03e2f21552ab7670f30ce5d70ea1afcd049"
         ],
         "missing": [],
-        "excluded": [
-          "dad2ca31a157cf44704d1a0fb16fe03e2f21552ab7670f30ce5d70ea1afcd049"
-        ]
+        "excluded": []
       },
       "evidence": {
         "operationExports": [
-          "listPredefinedAccounts"
+          "listPredefinedAccounts",
+          "updatePredefinedAccount"
         ],
         "mcpTools": [
-          "fortnox_list_predefined_accounts"
+          "fortnox_list_predefined_accounts",
+          "fortnox_update_predefined_account"
         ],
         "cliCommands": [
           [
             "predefined-accounts",
             "list"
+          ],
+          [
+            "predefined-accounts",
+            "update"
           ]
         ]
-      },
-      "rationale": "Reference and setup data is read-first; shared configuration mutations are explicitly outside the v1 core boundary."
+      }
     },
     {
       "id": "fortnox-predefinedvoucherseries",
@@ -1239,29 +1473,33 @@
       "classification": "complete",
       "operations": {
         "implemented": [
+          "3873bc7417a63ca2c9fbf9ada143fabeb5e31aa39820ee129e45d625750d56cd",
           "b8e9ff63abdbe75c9aa173d9f8fdcb1290740bd3b014369ccb565dca5298d9c3",
           "e64b2ca0421996d33529186b146b47bd6cdc6852c1871efbaf835bcd70b79135"
         ],
         "missing": [],
-        "excluded": [
-          "3873bc7417a63ca2c9fbf9ada143fabeb5e31aa39820ee129e45d625750d56cd"
-        ]
+        "excluded": []
       },
       "evidence": {
         "operationExports": [
-          "listPredefinedVoucherSeries"
+          "listPredefinedVoucherSeries",
+          "updatePredefinedVoucherSeries"
         ],
         "mcpTools": [
-          "fortnox_list_predefined_voucher_series"
+          "fortnox_list_predefined_voucher_series",
+          "fortnox_update_predefined_voucher_series"
         ],
         "cliCommands": [
           [
             "predefined-voucher-series",
             "list"
+          ],
+          [
+            "predefined-voucher-series",
+            "update"
           ]
         ]
-      },
-      "rationale": "Reference and setup data is read-first; shared configuration mutations are explicitly outside the v1 core boundary."
+      }
     },
     {
       "id": "fortnox-pricelists",
@@ -1328,15 +1566,28 @@
     {
       "id": "fortnox-printtemplates",
       "tagHash": "666e95401acc0fe6a26465dc70a834aeb1268aa3c494adde4ea1205016d5a483",
-      "classification": "excluded",
+      "classification": "complete",
       "operations": {
-        "implemented": [],
-        "missing": [],
-        "excluded": [
+        "implemented": [
           "c41323fbe09abb81409501479fd37f2bc0d83ea24763df9368da561351c81f8e"
-        ]
+        ],
+        "missing": [],
+        "excluded": []
       },
-      "rationale": "This product family is explicitly outside the initial open-source core API boundary."
+      "evidence": {
+        "operationExports": [
+          "listPrintTemplates"
+        ],
+        "mcpTools": [
+          "fortnox_list_print_templates"
+        ],
+        "cliCommands": [
+          [
+            "company",
+            "print-templates"
+          ]
+        ]
+      }
     },
     {
       "id": "fortnox-projects",
@@ -1680,29 +1931,39 @@
       "operations": {
         "implemented": [
           "0a96cfb41f33005439d1e0c7d72ce5e91e5d4a60aeafcd6a90c5deaa030890ba",
+          "76c36eb563912e1ba6b95387220d1120cebaaca5089cd0b43a43365441075413",
+          "c007eb12e876f6b32c553eaae3276eba1b44972c90e4aaa70bfcefdee651b02e",
           "d61ca4f240034c0d10d410df3e5e29087c7bde756bcdb23802bbec46a6cb677d"
         ],
         "missing": [],
-        "excluded": [
-          "76c36eb563912e1ba6b95387220d1120cebaaca5089cd0b43a43365441075413",
-          "c007eb12e876f6b32c553eaae3276eba1b44972c90e4aaa70bfcefdee651b02e"
-        ]
+        "excluded": []
       },
       "evidence": {
         "operationExports": [
-          "listTermsOfDeliveries"
+          "listTermsOfDeliveries",
+          "createTermOfDelivery",
+          "updateTermOfDelivery"
         ],
         "mcpTools": [
-          "fortnox_list_terms_of_deliveries"
+          "fortnox_list_terms_of_deliveries",
+          "fortnox_create_term_of_delivery",
+          "fortnox_update_term_of_delivery"
         ],
         "cliCommands": [
           [
             "terms-of-deliveries",
             "list"
+          ],
+          [
+            "terms-of-deliveries",
+            "create"
+          ],
+          [
+            "terms-of-deliveries",
+            "update"
           ]
         ]
-      },
-      "rationale": "Reference and setup data is read-first; shared configuration mutations are explicitly outside the v1 core boundary."
+      }
     },
     {
       "id": "fortnox-termsofpayments",
@@ -1710,46 +1971,87 @@
       "classification": "complete",
       "operations": {
         "implemented": [
+          "213d895847916453283ba2eb4f9315b7d4c1a6c1f04fba2b1e591c013d5b0a42",
+          "242e7f11ca858a250acdcbd141b2f1c956eebcdeefbb283f8a6d965cd1c6e942",
+          "62839d1c1e195d5f93a67a645a385f2c8ee0f247cf799e9350921be5865d1efb",
           "ad95c55a71fe8637ea305070c51a6eb197b6859560261d53b6357c5990dbd455",
           "e2f6442fbc7c3f8e36415b52a7a95ef0ff4d15670a633a3775829514d737b6ae"
         ],
         "missing": [],
-        "excluded": [
-          "213d895847916453283ba2eb4f9315b7d4c1a6c1f04fba2b1e591c013d5b0a42",
-          "242e7f11ca858a250acdcbd141b2f1c956eebcdeefbb283f8a6d965cd1c6e942",
-          "62839d1c1e195d5f93a67a645a385f2c8ee0f247cf799e9350921be5865d1efb"
-        ]
+        "excluded": []
       },
       "evidence": {
         "operationExports": [
-          "listTermsOfPayments"
+          "listTermsOfPayments",
+          "createTermOfPayment",
+          "updateTermOfPayment",
+          "deleteTermOfPayment"
         ],
         "mcpTools": [
-          "fortnox_list_terms_of_payments"
+          "fortnox_list_terms_of_payments",
+          "fortnox_create_term_of_payment",
+          "fortnox_update_term_of_payment",
+          "fortnox_delete_term_of_payment"
         ],
         "cliCommands": [
           [
             "terms-of-payments",
             "list"
+          ],
+          [
+            "terms-of-payments",
+            "create"
+          ],
+          [
+            "terms-of-payments",
+            "update"
+          ],
+          [
+            "terms-of-payments",
+            "delete"
           ]
         ]
-      },
-      "rationale": "Reference and setup data is read-first; shared configuration mutations are explicitly outside the v1 core boundary."
+      }
     },
     {
       "id": "fortnox-trustedemailsenders",
       "tagHash": "64a3cf572b26cbd5909509259d95d9152d672bec12f5d11a33f589e9f0f95cc8",
-      "classification": "excluded",
+      "classification": "complete",
       "operations": {
-        "implemented": [],
-        "missing": [],
-        "excluded": [
+        "implemented": [
           "2367ea80022592732a31a0457e7bcece152eff93c1fba26fce1ab04d61a073c0",
           "49ed5d38d06ab382ef9bc404afcd90b2cc2d46505d4ad865396031b0cde059fa",
           "ffdab3f54b2a2f8e360b9bc55e38a0b6c644bb27a978c555e496aaa2d7fb8e71"
-        ]
+        ],
+        "missing": [],
+        "excluded": []
       },
-      "rationale": "This product family is explicitly outside the initial open-source core API boundary."
+      "evidence": {
+        "operationExports": [
+          "listEmailSenders",
+          "addTrustedEmailSender",
+          "deleteTrustedEmailSender"
+        ],
+        "mcpTools": [
+          "fortnox_list_email_senders",
+          "fortnox_create_trusted_email_sender",
+          "fortnox_delete_trusted_email_sender"
+        ],
+        "cliCommands": [
+          [
+            "email-senders",
+            "list"
+          ],
+          [
+            "email-senders",
+            "add-trusted"
+          ],
+          [
+            "email-senders",
+            "delete-trusted"
+          ]
+        ]
+      }
     },
     {
       "id": "fortnox-units",
@@ -1757,44 +2059,72 @@
       "classification": "complete",
       "operations": {
         "implemented": [
+          "153e246e2273c07890a9890b08297379d3e5a8df3fc7075aabc2a0db26c426e5",
           "99a1258983adc1adf20c62978b7a5b47eb9b8f4a6a12039cd8aa6525dba2e843",
+          "aecfee2b0844533cd989d27771a68f3202be75311f970bb979ab82ffc0134b38",
+          "b8a82e33d598f330910c4cf3bdd86936c242b9aec9543f42124f9511eab08763",
           "d1f9a0e7eb9363010bf9b08341ae8bc71314de1fc8393ea0fe84df8f572025be"
         ],
         "missing": [],
-        "excluded": [
-          "153e246e2273c07890a9890b08297379d3e5a8df3fc7075aabc2a0db26c426e5",
-          "aecfee2b0844533cd989d27771a68f3202be75311f970bb979ab82ffc0134b38",
-          "b8a82e33d598f330910c4cf3bdd86936c242b9aec9543f42124f9511eab08763"
-        ]
+        "excluded": []
       },
       "evidence": {
         "operationExports": [
-          "listUnits"
+          "listUnits",
+          "createUnit",
+          "updateUnit",
+          "deleteUnit"
         ],
         "mcpTools": [
-          "fortnox_list_units"
+          "fortnox_list_units",
+          "fortnox_create_unit",
+          "fortnox_update_unit",
+          "fortnox_delete_unit"
         ],
         "cliCommands": [
           [
             "units",
             "list"
+          ],
+          [
+            "units",
+            "create"
+          ],
+          [
+            "units",
+            "update"
+          ],
+          [
+            "units",
+            "delete"
           ]
         ]
-      },
-      "rationale": "Reference and setup data is read-first; shared configuration mutations are explicitly outside the v1 core boundary."
+      }
     },
     {
       "id": "fortnox-vacationdebtbasis",
       "tagHash": "5efd92986ec0ac205ec16ea4d90303c594c8d18d21e7a13d84f9c459db0a46f8",
-      "classification": "excluded",
+      "classification": "complete",
       "operations": {
-        "implemented": [],
-        "missing": [],
-        "excluded": [
+        "implemented": [
           "deb27fb94543f9b580e3df8fd53bbbe9e0b038cbca69ce78bd8e97d97e05649b"
-        ]
+        ],
+        "missing": [],
+        "excluded": []
       },
-      "rationale": "This product family is explicitly outside the initial open-source core API boundary."
+      "evidence": {
+        "operationExports": [
+          "getVacationDebtBasis"
+        ],
+        "mcpTools": [
+          "fortnox_get_vacation_debt_basis"
+        ],
+        "cliCommands": [
+          [
+            "vacation-debt-basis"
+          ]
+        ]
+      }
     },
     {
       "id": "fortnox-voucherfileconnections",
@@ -1861,30 +2191,40 @@
       "classification": "complete",
       "operations": {
         "implemented": [
+          "092b48a9d4763c2a4db3b6730cd31985f8c2111bb646442e8bb689f01d711cf2",
           "4dda43965c0f6a2174ce63d2d9ab7fe6160ae0d13e17bab726e4fa9bb7a24040",
-          "cdcf473eee4210d9f8cb1889da637fe7071e93090c4262ccb9a28c5776b32a99"
+          "cdcf473eee4210d9f8cb1889da637fe7071e93090c4262ccb9a28c5776b32a99",
+          "ed800d2f62e7e1ef3a94662089a66da16516ffe5e862ff27290e984efb8167da"
         ],
         "missing": [],
-        "excluded": [
-          "092b48a9d4763c2a4db3b6730cd31985f8c2111bb646442e8bb689f01d711cf2",
-          "ed800d2f62e7e1ef3a94662089a66da16516ffe5e862ff27290e984efb8167da"
-        ]
+        "excluded": []
       },
       "evidence": {
         "operationExports": [
-          "listVoucherSeries"
+          "listVoucherSeries",
+          "createVoucherSeries",
+          "updateVoucherSeries"
         ],
         "mcpTools": [
-          "fortnox_list_voucher_series"
+          "fortnox_list_voucher_series",
+          "fortnox_create_voucher_series",
+          "fortnox_update_voucher_series"
         ],
         "cliCommands": [
           [
             "voucher-series",
             "list"
+          ],
+          [
+            "voucher-series",
+            "create"
+          ],
+          [
+            "voucher-series",
+            "update"
           ]
         ]
-      },
-      "rationale": "Reference and setup data is read-first; shared configuration mutations are explicitly outside the v1 core boundary."
+      }
     },
     {
       "id": "fortnox-wayofdeliveries",
@@ -1892,31 +2232,47 @@
       "classification": "complete",
       "operations": {
         "implemented": [
+          "4488d41be1245f40c8b666987d4ed214749f013cb78edddbfb2c88bc1d3b0bc0",
           "494b49e621d35dba06c3a39140743d1eca442b2e51827ba38665871c5ad3d9b7",
+          "6a25e37b6ca1606b8cccb35034b21ce237208fb06eae3c17bcb8498cc44037da",
+          "7834e95736f8d23b16fcfc4d3aaf581a2a010cb45162d6ea5d48ffdd77c32c9f",
           "ceee9c691c77b93b313a1bd62088e2343e76ec9c3499ff0fdaeb4c90d52c100c"
         ],
         "missing": [],
-        "excluded": [
-          "4488d41be1245f40c8b666987d4ed214749f013cb78edddbfb2c88bc1d3b0bc0",
-          "6a25e37b6ca1606b8cccb35034b21ce237208fb06eae3c17bcb8498cc44037da",
-          "7834e95736f8d23b16fcfc4d3aaf581a2a010cb45162d6ea5d48ffdd77c32c9f"
-        ]
+        "excluded": []
       },
       "evidence": {
         "operationExports": [
-          "listWaysOfDelivery"
+          "listWaysOfDelivery",
+          "createWayOfDelivery",
+          "updateWayOfDelivery",
+          "deleteWayOfDelivery"
         ],
         "mcpTools": [
-          "fortnox_list_ways_of_delivery"
+          "fortnox_list_ways_of_delivery",
+          "fortnox_create_way_of_delivery",
+          "fortnox_update_way_of_delivery",
+          "fortnox_delete_way_of_delivery"
         ],
         "cliCommands": [
           [
             "ways-of-delivery",
             "list"
+          ],
+          [
+            "ways-of-delivery",
+            "create"
+          ],
+          [
+            "ways-of-delivery",
+            "update"
+          ],
+          [
+            "ways-of-delivery",
+            "delete"
           ]
         ]
-      },
-      "rationale": "Reference and setup data is read-first; shared configuration mutations are explicitly outside the v1 core boundary."
+      }
     },
     {
       "id": "integration-developer-integration-ratings",

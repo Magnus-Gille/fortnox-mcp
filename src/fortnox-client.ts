@@ -131,6 +131,8 @@ function endpointToScope(endpoint: string): string | undefined {
     attendancetransactions: 'salary',
     absencetransactions: 'salary',
     scheduletimes: 'salary',
+    expenses: 'salary',
+    vacationdebtbasis: 'salary',
   };
   for (const [prefix, scope] of Object.entries(mapping)) {
     if (path.startsWith(prefix)) return scope;
@@ -627,7 +629,14 @@ async function fetchPages<T extends Record<string, unknown>>(
     const data = await requestJson<Record<string, unknown>>(runtime, endpoint, {
       params: { ...params, page, limit: 100 },
     });
-    const items = (data[dataKey] as T[]) ?? [];
+    // Most envelopes hold an array; a few (CustomerReference) hold one object
+    // whose rows the caller lifts out. Treat that object as a single item.
+    const envelope = data[dataKey];
+    const items: T[] = Array.isArray(envelope)
+      ? (envelope as T[])
+      : envelope && typeof envelope === 'object'
+        ? [envelope as T]
+        : [];
     all.push(...items);
 
     const meta = data.MetaInformation as

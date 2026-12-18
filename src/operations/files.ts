@@ -148,7 +148,78 @@ export function createFileOperations(transport: FortnoxTransport) {
     await transport.request(`inbox/${pathSegment('inbox entry id', id)}`, { method: 'DELETE' });
   }
 
+  // --- article and asset file connections (NOX-236) ---
+  type Row = Record<string, unknown>;
+  const rows = (value: unknown): Row[] =>
+    Array.isArray(value) ? (value as Row[]) : value ? [value as Row] : [];
+
+  async function listArticleFileConnections(params: { articleNumber?: string } = {}) {
+    const raw =
+      (await transport.request<Row>('articlefileconnections', {
+        params: { articlenumber: params.articleNumber },
+      })) ?? {};
+    return { items: rows(raw.ArticleFileConnections), raw };
+  }
+
+  async function getArticleFileConnection(fileId: string): Promise<Row> {
+    const raw = await transport.request<Row>(
+      `articlefileconnections/${pathSegment('file id', fileId)}`,
+    );
+    return (raw?.ArticleFileConnection ?? {}) as Row;
+  }
+
+  async function createArticleFileConnection(articleNumber: string, fileId: string): Promise<Row> {
+    const raw = await transport.request<Row>('articlefileconnections', {
+      method: 'POST',
+      body: { ArticleFileConnection: { ArticleNumber: articleNumber, FileId: fileId } },
+    });
+    return (raw?.ArticleFileConnection ?? {}) as Row;
+  }
+
+  async function deleteArticleFileConnection(fileId: string): Promise<void> {
+    await transport.request(`articlefileconnections/${pathSegment('file id', fileId)}`, {
+      method: 'DELETE',
+    });
+  }
+
+  async function listAssetFileConnections(params: { assetId?: string } = {}) {
+    const raw =
+      (await transport.request<Row>('assetfileconnections', {
+        params: { assetid: params.assetId },
+      })) ?? {};
+    return { items: rows(raw.AssetFileConnections), raw };
+  }
+
+  /**
+   * Unlike the other connection families, Fortnox documents this create with an
+   * unwrapped body and response. A wrapped response is accepted as well.
+   */
+  async function createAssetFileConnection(
+    assetId: string,
+    fileId: string,
+    name?: string,
+  ): Promise<Row> {
+    const body: Row = { AssetId: assetId, FileId: fileId };
+    if (name !== undefined) body.Name = name;
+    const raw =
+      (await transport.request<Row>('assetfileconnections', { method: 'POST', body })) ?? {};
+    return (raw.AssetFileConnection ?? raw) as Row;
+  }
+
+  async function deleteAssetFileConnection(fileId: string): Promise<void> {
+    await transport.request(`assetfileconnections/${pathSegment('file id', fileId)}`, {
+      method: 'DELETE',
+    });
+  }
+
   return {
+    listArticleFileConnections,
+    getArticleFileConnection,
+    createArticleFileConnection,
+    deleteArticleFileConnection,
+    listAssetFileConnections,
+    createAssetFileConnection,
+    deleteAssetFileConnection,
     listArchive,
     getArchiveEntry,
     uploadArchiveFile,

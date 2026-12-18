@@ -8,6 +8,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
+- **Writes for shared setup data, small families and file connections (NOX-236).**
+  50 more Fortnox operations as operation, MCP tool (Swedish description) and CLI
+  command each: create/update/delete for currencies, units, modes and terms of
+  payment, ways and terms of delivery, voucher series, predefined accounts and
+  voucher series, and customer references (only the writes Fortnox offers per
+  resource); labels, contract templates, payroll expense codes, trusted inbox
+  senders, company settings, the current user (`me`), print templates, the EU VAT
+  limit and the vacation debt basis; article and asset file connections. Settings
+  writes are company-wide, so their descriptions, prompts and dry runs say so, and
+  CLI `--input` is validated against the MCP schema. API coverage: 265 -> 315
+  implemented operations, 186 -> 136 excluded.
 - **`noxctl payroll`: own monthly payroll for one employee (NOX-234).** `payroll run`
   calculates preliminary tax from Skatteverket's monthly tax table (imported with
   `payroll tax-table-import`) and employer contributions from a per-year rate in a
@@ -30,6 +41,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   the active stages.
 
 ### Fixed
+
+- **`customer-references list` showed an empty table.** Fortnox nests the rows in
+  `CustomerReference.CustomerReferenceRows`; list, get and the new writes now return
+  those rows and show Id, CustomerNumber and Reference (CLI and MCP). Found in the
+  NOX-236 live test.
 
 - **Pilot: the payment adapter matches Accounted's real mark-paid response
   (NOX-211).** The route returns no `payment_id`, so every payment would have ended

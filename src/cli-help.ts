@@ -6,6 +6,7 @@ export const commandGroups: ReadonlyArray<readonly [string, readonly string[]]> 
     [
       'articles',
       'contract-accruals',
+      'contract-templates',
       'contracts',
       'customers',
       'invoice-accruals',
@@ -43,12 +44,14 @@ export const commandGroups: ReadonlyArray<readonly [string, readonly string[]]> 
       'absence-transactions',
       'attendance-transactions',
       'employees',
+      'expenses',
       'payroll',
       'salary-transactions',
       'schedule-times',
+      'vacation-debt-basis',
     ],
   ],
-  ['Files', ['archive', 'attachments', 'inbox']],
+  ['Files', ['archive', 'asset-file-connections', 'attachments', 'email-senders', 'inbox']],
   [
     'Reference & company setup',
     [
@@ -57,6 +60,7 @@ export const commandGroups: ReadonlyArray<readonly [string, readonly string[]]> 
       'costcenters',
       'currencies',
       'customer-references',
+      'labels',
       'modes-of-payments',
       'predefined-accounts',
       'predefined-voucher-series',

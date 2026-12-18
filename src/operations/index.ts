@@ -23,6 +23,7 @@ import { createPriceListOperations, createPriceOperations } from './pricelists.j
 import { createProjectOperations } from './projects.js';
 import { createRecurringOperations } from './recurrings.js';
 import { createReferenceDataOperations } from './reference-data.js';
+import { createSetupOperations } from './setup.js';
 import { createSalaryTransactionOperations } from './salarytransactions.js';
 import { createScheduleTimeOperations } from './scheduletimes.js';
 import { createSupplierInvoicePaymentOperations } from './supplier-invoice-payments.js';
@@ -62,6 +63,7 @@ export function createFortnoxOperations(transport: FortnoxTransport, observer?: 
     ...createRecurringOperations(transport),
     ...createReferenceDataOperations(transport),
     ...createSalaryTransactionOperations(transport),
+    ...createSetupOperations(transport),
     ...createScheduleTimeOperations(transport),
     ...createSupplierInvoicePaymentOperations(transport),
     ...createSupplierInvoiceOperations(transport),

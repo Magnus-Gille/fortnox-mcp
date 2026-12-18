@@ -1,8 +1,17 @@
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { z, type ZodType } from 'zod';
 import { defaultFortnoxOperations, type FortnoxOperations } from '../operations/index.js';
-import { detailResponse, listResponse } from '../tool-output.js';
-import { referenceDataColumns } from '../views.js';
+import {
+  detailResponse,
+  dryRunResponse,
+  listResponse,
+  requireConfirmation,
+  textResponse,
+} from '../tool-output.js';
+import { referenceColumnsFor } from '../views.js';
+import { REFERENCE_WRITE_DEFINITIONS, shapeWith } from '../reference-writes.js';
+
+export { REFERENCE_WRITE_DEFINITIONS } from '../reference-writes.js';
 
 interface ReferenceToolDefinition {
   id: string;
@@ -97,7 +106,124 @@ export const REFERENCE_TOOL_DEFINITIONS: readonly ReferenceToolDefinition[] = [
   },
 ];
 
-type DynamicOperation = (argument?: unknown) => Promise<unknown>;
+type DynamicOperation = (...arguments_: unknown[]) => Promise<unknown>;
+
+const CONFIRM_NOTE = 'Kräver confirm: true; använd dryRun: true för att förhandsgranska.';
+
+function registerReferenceWriteTools(
+  server: McpServer,
+  dynamicOperations: Record<string, DynamicOperation>,
+): void {
+  for (const definition of REFERENCE_WRITE_DEFINITIONS) {
+    const scope = `company-wide setting`;
+    const operation = (name: string) => {
+      const fn = dynamicOperations[name];
+      if (!fn) throw new Error(`Missing operation ${name}`);
+      return fn;
+    };
+    const impact = `Ändringen gäller hela bolaget: ${definition.impact}.`;
+
+    if (definition.create) {
+      const createOperation = definition.create;
+      const label = definition.createRequired?.[0];
+      server.tool(
+        `fortnox_create_${definition.id}`,
+        `Skapa ${definition.swedishName} i Fortnox. ${impact} ${CONFIRM_NOTE}`,
+        {
+          ...shapeWith(definition.fields, definition.createRequired),
+          confirm: z.boolean().optional().describe('Bekräfta att posten ska skapas'),
+          dryRun: z.boolean().optional().describe('Visa vad som skulle skickas utan att skapa'),
+          includeRaw: z.boolean().optional().describe('Inkludera rå JSON från Fortnox'),
+        },
+        async (arguments_) => {
+          const { confirm, dryRun, includeRaw, ...fields } = arguments_ as Record<string, unknown>;
+          const name =
+            label && fields[label] !== undefined ? ` ${JSON.stringify(fields[label])}` : '';
+          const action = `create ${definition.englishName}${name} (${scope})`;
+          if (dryRun) return dryRunResponse(action, { [definition.requestKey]: fields });
+          if (!confirm) requireConfirmation(action);
+          const result = (await operation(createOperation)(fields)) as {
+            item: Record<string, unknown>;
+            raw: Record<string, unknown>;
+          };
+          return detailResponse(
+            result.item,
+            referenceColumnsFor(definition.id),
+            result.raw,
+            Boolean(includeRaw),
+          );
+        },
+      );
+    }
+
+    if (definition.update) {
+      const updateOperation = definition.update;
+      const identifierField = definition.identifier.field;
+      server.tool(
+        `fortnox_update_${definition.id}`,
+        `Uppdatera ${definition.swedishName} i Fortnox. ${impact} ${CONFIRM_NOTE}`,
+        {
+          [identifierField]: z.string().describe(definition.identifier.description),
+          ...shapeWith(definition.fields, definition.updateRequired, [
+            ...(definition.bodyIdentifier ? [definition.bodyIdentifier] : []),
+            ...(definition.immutableOnUpdate ?? []),
+          ]),
+          confirm: z.boolean().optional().describe('Bekräfta att posten ska uppdateras'),
+          dryRun: z.boolean().optional().describe('Visa vad som skulle skickas utan att uppdatera'),
+          includeRaw: z.boolean().optional().describe('Inkludera rå JSON från Fortnox'),
+        },
+        async (arguments_) => {
+          const {
+            confirm,
+            dryRun,
+            includeRaw,
+            [identifierField]: identifier,
+            ...fields
+          } = arguments_ as Record<string, unknown>;
+          const action = `update ${definition.englishName} ${JSON.stringify(identifier)} (${scope})`;
+          if (dryRun) return dryRunResponse(action, { [definition.requestKey]: fields });
+          if (!confirm) requireConfirmation(action);
+          const result = (await operation(updateOperation)(String(identifier), fields)) as {
+            item: Record<string, unknown>;
+            raw: Record<string, unknown>;
+          };
+          return detailResponse(
+            result.item,
+            referenceColumnsFor(definition.id),
+            result.raw,
+            Boolean(includeRaw),
+          );
+        },
+      );
+    }
+
+    if (definition.delete) {
+      const deleteOperation = definition.delete;
+      const identifierField = definition.identifier.field;
+      server.tool(
+        `fortnox_delete_${definition.id}`,
+        `Ta bort ${definition.swedishName} från Fortnox. ${impact} ${CONFIRM_NOTE}`,
+        {
+          [identifierField]: z.string().describe(definition.identifier.description),
+          confirm: z.boolean().optional().describe('Bekräfta att posten ska tas bort'),
+          dryRun: z.boolean().optional().describe('Visa vad som skulle göras utan att ta bort'),
+        },
+        async (arguments_) => {
+          const {
+            confirm,
+            dryRun,
+            [identifierField]: identifier,
+          } = arguments_ as Record<string, unknown>;
+          const action = `delete ${definition.englishName} ${JSON.stringify(identifier)} (${scope})`;
+          if (dryRun) return dryRunResponse(action);
+          if (!confirm) requireConfirmation(action);
+          await operation(deleteOperation)(String(identifier));
+          return textResponse(`${definition.englishName} ${JSON.stringify(identifier)} deleted.`);
+        },
+      );
+    }
+  }
+}
 
 export function registerReferenceDataTools(
   server: McpServer,
@@ -123,7 +249,7 @@ export function registerReferenceDataTools(
         if (!result) throw new Error(`Missing operation ${definition.listOperation}`);
         return listResponse(
           result.items,
-          referenceDataColumns,
+          referenceColumnsFor(definition.id),
           result.raw,
           result.raw.MetaInformation as Record<string, unknown> | undefined,
           includeRaw,
@@ -152,11 +278,13 @@ export function registerReferenceDataTools(
         if (!result) throw new Error(`Missing operation ${definition.getOperation}`);
         return detailResponse(
           result.item,
-          referenceDataColumns,
+          referenceColumnsFor(definition.id),
           result.raw,
           Boolean(dynamicArguments.includeRaw),
         );
       },
     );
   }
+
+  registerReferenceWriteTools(server, dynamicOperations);
 }
